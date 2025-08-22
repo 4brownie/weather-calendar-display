@@ -1,0 +1,21 @@
+// src/components/Weather/Weather.module.scss
+.weatherContainer {
+	height: 100%;
+	width: 100%;
+	background-color: #87ceeb; /* Sky blue background */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	font-family: Arial, sans-serif;
+
+	h1 {
+		font-size: 2.5rem;
+		margin: 0;
+	}
+
+	p {
+		font-size: 1.5rem;
+	}
+}
