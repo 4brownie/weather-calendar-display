@@ -76,7 +76,7 @@ export const fetchWeather = async (
 		precipitation_unit: 'inch',
 	};
 
-	console.log('Fetching weather for:', { lat, lon }, 'with params:', params);
+	// console.log('Fetching weather for:', { lat, lon }, 'with params:', params);
 	try {
 		const responses = await fetchWeatherApi(url, params);
 		const response = responses[0];
@@ -132,7 +132,7 @@ export const fetchWeather = async (
 			),
 		};
 
-		console.log('Weather data processed:', weatherData);
+		// console.log('Weather data processed:', weatherData);
 		return weatherData;
 	} catch (error) {
 		console.error('Fetch error:', error);

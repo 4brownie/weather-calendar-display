@@ -2,21 +2,13 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
+import {
+	getWeatherDescription,
+	getWeatherIcon,
+	getWeatherAnimation,
+} from './utils/weatherUtils';
+import './utils/animationStyles.css';
 import styles from './Weather.module.scss';
-
-const getWeatherDescription = (code: number): string => {
-	const weatherCodes: { [key: number]: string } = {
-		0: 'Clear sky',
-		1: 'Mainly clear',
-		2: 'Partly cloudy',
-		3: 'Overcast',
-		45: 'Fog',
-		51: 'Light drizzle',
-		61: 'Light rain',
-		71: 'Light snow',
-	};
-	return weatherCodes[code] || 'Unknown';
-};
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -28,7 +20,6 @@ const Weather: React.FC = () => {
 		retryDelay: 1000,
 	});
 
-	// Manual error logging since onError is not a top-level option in v5
 	React.useEffect(() => {
 		if (isError && error) {
 			console.error('Weather query error:', error);
@@ -59,11 +50,21 @@ const Weather: React.FC = () => {
 		);
 	}
 
+	const animationClass = getWeatherAnimation(data.current.weatherCode);
+
 	return (
 		<div className={styles.weatherContainer}>
+			{animationClass && (
+				<div className={`weather-animation ${animationClass}`} />
+			)}
 			<h1>East Bethel, MN</h1>
+			<img
+				// src={getWeatherIcon(data.current.weatherCode)}
+				alt={getWeatherDescription(data.current.weatherCode)}
+				className={styles.weatherIcon}
+			/>
 			<p>{getWeatherDescription(data.current.weatherCode)}</p>
-			<p>Temperature: {data.current.temperature2m.toFixed(1)}°F</p>
+			<p>Current: {data.current.temperature2m.toFixed(1)}°F</p>
 			<p>Feels Like: {data.current.apparentTemperature.toFixed(1)}°F</p>
 			<p>Humidity: {data.current.relativeHumidity2m}%</p>
 			<p>Wind Speed: {data.current.windSpeed10m.toFixed(1)} mph</p>
