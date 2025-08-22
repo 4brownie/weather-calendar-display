@@ -3,6 +3,7 @@ import React from 'react';
 import Weather from './components/Weather/Weather';
 import GoogleCalendar from './components/GoogleCalendar/GoogleCalendar';
 import styles from './App.module.scss';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
 const App: React.FC = () => {
 	return (
@@ -13,6 +14,7 @@ const App: React.FC = () => {
 			<div className={styles.calendarSection}>
 				<GoogleCalendar />
 			</div>
+			<ReactQueryDevtools initialIsOpen={false} />
 		</div>
 	);
 };

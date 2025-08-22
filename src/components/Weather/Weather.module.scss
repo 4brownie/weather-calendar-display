@@ -2,20 +2,29 @@
 .weatherContainer {
 	height: 100%;
 	width: 100%;
-	background-color: #87ceeb; /* Sky blue background */
+	background: linear-gradient(180deg, #87ceeb, #4682b4);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
+	justify-content: flex-start;
 	color: #fff;
 	font-family: Arial, sans-serif;
+	text-align: center;
+	padding: 1rem;
+	overflow-y: auto; /* Allow scrolling if forecast exceeds space */
 
 	h1 {
+		font-size: 3rem;
+		margin: 0.5rem 0;
+	}
+
+	h2 {
 		font-size: 2.5rem;
-		margin: 0;
+		margin: 1rem 0 0.5rem;
 	}
 
 	p {
-		font-size: 1.5rem;
+		font-size: 1.8rem;
+		margin: 0.3rem 0;
 	}
 }
