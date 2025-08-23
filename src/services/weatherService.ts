@@ -19,6 +19,7 @@ interface WeatherData {
 	hourly: {
 		time: string[];
 		temperature2m: number[];
+		weatherCode: number[];
 		rain: number[];
 		relativeHumidity2m: number[];
 		apparentTemperature: number[];
@@ -34,6 +35,7 @@ interface WeatherData {
 		date: string;
 		high: number;
 		low: number;
+		weatherCode: number;
 	}[];
 	today: {
 		high: number;
@@ -64,6 +66,7 @@ export const fetchWeather = async (
 		],
 		hourly: [
 			'temperature_2m',
+			'weather_code',
 			'rain',
 			'relative_humidity_2m',
 			'apparent_temperature',
@@ -113,6 +116,7 @@ export const fetchWeather = async (
 			hourly: {
 				time: getHourlyTimes(hourly, utcOffsetSeconds),
 				temperature2m: Array.from(hourly.variables(0)?.valuesArray() ?? []),
+				weatherCode: Array.from(hourly.variables(1)?.valuesArray() ?? []),
 				rain: Array.from(hourly.variables(1)?.valuesArray() ?? []),
 				relativeHumidity2m: Array.from(
 					hourly.variables(2)?.valuesArray() ?? []
@@ -132,7 +136,8 @@ export const fetchWeather = async (
 			},
 			forecast: calculateForecast(
 				getHourlyTimes(hourly, utcOffsetSeconds),
-				hourly.variables(0)?.valuesArray() ?? new Float32Array(0)
+				hourly.variables(0)?.valuesArray() ?? new Float32Array(0),
+				hourly.variables(1)?.valuesArray() ?? new Float32Array(0)
 			),
 			today: calculateTodayHighLow(
 				getHourlyTimes(hourly, utcOffsetSeconds),
@@ -164,33 +169,50 @@ function getHourlyTimes(hourly: any, utcOffsetSeconds: number): string[] {
 	return times;
 }
 
-// Helper function to calculate 5-day forecast highs and lows
+// Helper function to calculate 5-day forecast highs, lows, and weather codes
 function calculateForecast(
 	times: string[],
-	temperatures: Float32Array
-): { date: string; high: number; low: number }[] {
-	const forecast: { date: string; high: number; low: number }[] = [];
+	temperatures: Float32Array,
+	weatherCodes: Float32Array
+): { date: string; high: number; low: number; weatherCode: number }[] {
+	const forecast: {
+		date: string;
+		high: number;
+		low: number;
+		weatherCode: number;
+	}[] = [];
 	const today = new Date().toISOString().split('T')[0];
 	const fiveDaysLater = new Date();
 	fiveDaysLater.setDate(fiveDaysLater.getDate() + 5);
 
-	const tempMap = new Map<string, { high: number; low: number }>();
+	const tempMap = new Map<
+		string,
+		{ high: number; low: number; weatherCode: number }
+	>();
 	times.forEach((time, index) => {
 		const date = time.split('T')[0];
 		if (date > today && date <= fiveDaysLater.toISOString().split('T')[0]) {
 			const temp = temperatures[index];
+			const code = weatherCodes[index] || 0; // Default to 0 if undefined
 			if (!tempMap.has(date)) {
-				tempMap.set(date, { high: temp, low: temp });
+				tempMap.set(date, { high: temp, low: temp, weatherCode: code });
 			} else {
 				const dayData = tempMap.get(date)!;
 				dayData.high = Math.max(dayData.high, temp);
 				dayData.low = Math.min(dayData.low, temp);
+				// Use the most frequent weather code (simplified: take the last code for now)
+				dayData.weatherCode = code;
 			}
 		}
 	});
 
 	tempMap.forEach((value, date) => {
-		forecast.push({ date, high: value.high, low: value.low });
+		forecast.push({
+			date,
+			high: value.high,
+			low: value.low,
+			weatherCode: value.weatherCode,
+		});
 	});
 
 	return forecast.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);

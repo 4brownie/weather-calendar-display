@@ -51,30 +51,38 @@ const Weather: React.FC = () => {
 	}
 
 	const animationClass = getWeatherAnimation(data.current.weatherCode);
-	console.log('animationClass: ', animationClass, data.current.weatherCode);
 	const todayData = data.today || { high: 0, low: 0 };
+	const IconComponent = getWeatherIcon(data.current.weatherCode);
+	const isDay = data.current.isDay;
 
 	return (
-		<div className={styles.weatherContainer}>
+		<div
+			className={`${styles.weatherContainer} ${
+				isDay ? styles.day : styles.night
+			}`}
+		>
 			<div className={styles.currentContainer}>
 				<div className={styles.mainWeatherContainer}>
-					<h1>East Bethel</h1>
-					<span>{data.current.temperature2m.toFixed(1)}°F</span>
-					<span>{`${todayData.high.toFixed(0)}°F / ${todayData.low.toFixed(
-						0
-					)}°F`}</span>
-					<span>
-						Feels Like: {data.current.apparentTemperature.toFixed(1)}°F
+					<span className={styles.weatherHeader}>East Bethel</span>
+					<span className={styles.currentTemp}>
+						{data.current.temperature2m.toFixed(0)}°F
 					</span>
-					{/* <span>Humidity: {data.current.relativeHumidity2m}%</span> */}
+					<div className={styles.tempSummary}>
+						<span>{`${todayData.high.toFixed(0)}°F / ${todayData.low.toFixed(
+							0
+						)}°F`}</span>
+						<span>
+							Feels Like: {data.current.apparentTemperature.toFixed(0)}°F
+						</span>
+					</div>
 				</div>
 				<div className={styles.outsideContainer}>
 					{animationClass && (
 						<div className={`weather-animation ${animationClass}`} />
 					)}
-					<img
-						// src={getWeatherIcon(data.current.weatherCode)}
-						alt={getWeatherDescription(data.current.weatherCode)}
+					<IconComponent
+						width='100'
+						height='100'
 						className={styles.weatherIcon}
 					/>
 					<span>{getWeatherDescription(data.current.weatherCode)}</span>
@@ -92,9 +100,9 @@ const Weather: React.FC = () => {
 							})}
 						</span>
 						<span className={styles.dayHigh}>
-							High: {day.high.toFixed(1)}°F
+							High: {day.high.toFixed(0)}°F
 						</span>
-						<span className={styles.dayLow}>Low: {day.low.toFixed(1)}°F</span>
+						<span className={styles.dayLow}>Low: {day.low.toFixed(0)}°F</span>
 					</div>
 				))}
 			</div>

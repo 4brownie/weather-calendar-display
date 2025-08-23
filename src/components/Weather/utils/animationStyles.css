@@ -1,56 +1,30 @@
 /* src/components/Weather/utils/animationStyles.css */
-@keyframes rain {
+@keyframes rain-drop {
 	0% {
-		transform: translateY(-100%);
+		transform: translateY(0);
+	}
+	100% {
+		transform: translateY(50px);
+	}
+}
+
+@keyframes snow-drop {
+	0% {
+		transform: translateY(0) rotate(0deg);
+	}
+	100% {
+		transform: translateY(50px) rotate(360deg);
+	}
+}
+
+@keyframes fog-fade {
+	0% {
+		opacity: 0.3;
+	}
+	50% {
 		opacity: 0.7;
 	}
 	100% {
-		transform: translateY(100vh);
 		opacity: 0.3;
 	}
 }
-
-@keyframes fog {
-	0% {
-		backdrop-filter: blur(0px);
-	}
-	100% {
-		backdrop-filter: blur(5px);
-	}
-}
-
-@keyframes snow {
-	0% {
-		transform: translateY(-100%);
-		opacity: 0.6;
-	}
-	100% {
-		transform: translateY(100vh);
-		opacity: 0.2;
-	}
-}
-
-.weather-animation {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	pointer-events: none;
-	overflow: hidden;
-}
-
-/* .rain {
-	background: url('/icons/rain-drop.png') repeat-x;
-	animation: rain 2s linear infinite;
-} */
-
-.fog {
-	background: rgba(255, 255, 255, 0.3);
-	animation: fog 10s infinite alternate;
-}
-
-/* .snow {
-	background: url('/icons/snowflake.png') repeat-x;
-	animation: snow 3s linear infinite;
-} */

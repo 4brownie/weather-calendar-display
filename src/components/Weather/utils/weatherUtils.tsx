@@ -1,4 +1,16 @@
 // src/components/Weather/utils/weatherUtils.ts
+import React from 'react';
+import { SVGProps } from 'react';
+import {
+	SunnyIcon,
+	PartlyCloudyIcon,
+	CloudyIcon,
+	WindyIcon,
+	RainyIcon,
+	// SunshowerIcon,
+	SnowyIcon,
+} from './weatherIcons';
+
 export const getWeatherDescription = (code: number): string => {
 	const weatherCodes: { [key: number]: string } = {
 		0: 'Clear sky',
@@ -33,43 +45,46 @@ export const getWeatherDescription = (code: number): string => {
 	return weatherCodes[code] || 'Unknown';
 };
 
-export const getWeatherIcon = (code: number): string => {
-	const iconMap: { [key: number]: string } = {
-		0: '/icons/clear.png',
-		1: '/icons/mainly-clear.png',
-		2: '/icons/partly-cloudy.png',
-		3: '/icons/overcast.png',
-		45: '/icons/fog.png',
-		48: '/icons/rime-fog.png',
-		51: '/icons/drizzle.png',
-		53: '/icons/drizzle.png',
-		55: '/icons/drizzle.png',
-		56: '/icons/freezing-drizzle.png',
-		57: '/icons/freezing-drizzle.png',
-		61: '/icons/rain.png',
-		63: '/icons/rain.png',
-		65: '/icons/rain.png',
-		66: '/icons/freezing-rain.png',
-		67: '/icons/freezing-rain.png',
-		71: '/icons/snow.png',
-		73: '/icons/snow.png',
-		75: '/icons/snow.png',
-		77: '/icons/snow-grains.png',
-		80: '/icons/rain-showers.png',
-		81: '/icons/rain-showers.png',
-		82: '/icons/rain-showers.png',
-		85: '/icons/snow-showers.png',
-		86: '/icons/snow-showers.png',
-		95: '/icons/thunderstorm.png',
-		96: '/icons/thunderstorm-hail.png',
-		99: '/icons/thunderstorm-hail.png',
+export const getWeatherIcon = (
+	code: number
+): React.FC<SVGProps<SVGSVGElement>> => {
+	const iconMap: { [key: number]: React.FC<SVGProps<SVGSVGElement>> } = {
+		0: SunnyIcon,
+		1: PartlyCloudyIcon,
+		2: PartlyCloudyIcon,
+		3: CloudyIcon,
+		45: CloudyIcon,
+		48: CloudyIcon,
+		51: RainyIcon,
+		53: RainyIcon,
+		55: RainyIcon,
+		56: RainyIcon,
+		57: RainyIcon,
+		61: RainyIcon,
+		63: RainyIcon,
+		65: RainyIcon,
+		66: RainyIcon,
+		67: RainyIcon,
+		80: RainyIcon,
+		81: RainyIcon,
+		82: RainyIcon,
+		71: SnowyIcon,
+		73: SnowyIcon,
+		75: SnowyIcon,
+		77: SnowyIcon,
+		85: SnowyIcon,
+		86: SnowyIcon,
+		95: WindyIcon,
+		96: WindyIcon,
+		99: WindyIcon,
+		// Optional: Use SunshowerIcon for rain with sun (e.g., code 80)
+		// 80: SunshowerIcon,
 	};
-	return iconMap[code] || '/icons/unknown.png';
+	return iconMap[code] || SunnyIcon; // Default to SunnyIcon
 };
 
 export const getWeatherAnimation = (code: number): string => {
 	const animationMap: { [key: number]: string } = {
-		// Rain animations
 		51: 'rain',
 		53: 'rain',
 		55: 'rain',
@@ -83,17 +98,14 @@ export const getWeatherAnimation = (code: number): string => {
 		80: 'rain',
 		81: 'rain',
 		82: 'rain',
-		// Fog animations
 		45: 'fog',
 		48: 'fog',
-		// Snow animations
 		71: 'snow',
 		73: 'snow',
 		75: 'snow',
 		77: 'snow',
 		85: 'snow',
 		86: 'snow',
-		// No animation for others
 		0: '',
 		1: '',
 		2: '',
