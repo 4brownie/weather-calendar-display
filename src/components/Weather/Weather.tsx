@@ -1,5 +1,5 @@
 // src/components/Weather/Weather.tsx
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
 import {
@@ -20,11 +20,54 @@ const Weather: React.FC = () => {
 		retryDelay: 1000,
 	});
 
-	React.useEffect(() => {
+	// Log errors
+	useEffect(() => {
 		if (isError && error) {
 			console.error('Weather query error:', error);
 		}
 	}, [isError, error]);
+
+	// Generate stars dynamically (only for night)
+	useEffect(() => {
+		if (!data?.current || data.current.isDay) return; // Skip if no data or daytime
+
+		const count = 100; // Reduced from 500 for performance
+		const scene = document.querySelector(`.${styles.weatherContainer}`);
+		if (!scene) return;
+
+		for (let i = 0; i < count; i++) {
+			const star = document.createElement('div');
+			star.className = styles.star;
+			const x = Math.floor(Math.random() * window.innerWidth);
+			const y = Math.floor(Math.random() * window.innerHeight);
+			const duration = Math.random() * 10;
+			const size = Math.random() * 2;
+
+			star.style.left = `${x}px`;
+			star.style.top = `${y}px`;
+			star.style.width = `${1 + size}px`;
+			star.style.height = `${1 + size}px`;
+			star.style.animationDuration = `${5 + duration}s`;
+			star.style.animationDelay = `${duration}s`;
+
+			scene.appendChild(star);
+		}
+
+		// Cleanup stars on unmount or when switching to day
+		return () => {
+			const stars = scene.querySelectorAll(`.${styles.star}`);
+			stars.forEach((star) => star.remove());
+		};
+	}, [data]);
+
+	// Determine if clouds should be visible based on weather code
+	const showClouds = (weatherCode: number) => {
+		const cloudyCodes = [
+			1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77,
+			80, 81, 82, 85, 86,
+		];
+		return cloudyCodes.includes(weatherCode);
+	};
 
 	if (isLoading) {
 		return (
@@ -57,10 +100,28 @@ const Weather: React.FC = () => {
 
 	return (
 		<div
+			id='weather-container'
 			className={`${styles.weatherContainer} ${
 				isDay ? styles.day : styles.night
 			}`}
 		>
+			{/* Background Elements */}
+			<div className={styles.forest} />
+			<div
+				className={`${styles.sunMoon} ${isDay ? styles.day : styles.night}`}
+			/>
+			{showClouds(data.current.weatherCode) && (
+				<>
+					<div className={`${styles.cloud} ${styles.cloud1}`} />
+					<div className={`${styles.cloud} ${styles.cloud2}`} />
+					<div className={`${styles.cloud} ${styles.cloud3}`} />
+					<div className={`${styles.cloud} ${styles.cloud4}`} />
+					<div className={`${styles.cloud} ${styles.cloud5}`} />
+					<div className={`${styles.cloud} ${styles.cloud6}`} />
+				</>
+			)}
+
+			{/* Weather Information */}
 			<div className={styles.currentContainer}>
 				<div className={styles.mainWeatherContainer}>
 					<span className={styles.weatherHeader}>East Bethel</span>
@@ -86,7 +147,7 @@ const Weather: React.FC = () => {
 						className={styles.weatherIcon}
 					/>
 					<span>{getWeatherDescription(data.current.weatherCode)}</span>
-					<span>{data.current.isDay ? 'Day' : 'Night'}</span>
+					<span>{isDay ? 'Day' : 'Night'}</span>
 				</div>
 			</div>
 			<div className={styles.fiveDayContainer}>
