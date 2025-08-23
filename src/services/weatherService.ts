@@ -35,6 +35,10 @@ interface WeatherData {
 		high: number;
 		low: number;
 	}[];
+	today: {
+		high: number;
+		low: number;
+	} | null;
 }
 
 export const fetchWeather = async (
@@ -130,6 +134,10 @@ export const fetchWeather = async (
 				getHourlyTimes(hourly, utcOffsetSeconds),
 				hourly.variables(0)?.valuesArray() ?? new Float32Array(0)
 			),
+			today: calculateTodayHighLow(
+				getHourlyTimes(hourly, utcOffsetSeconds),
+				hourly.variables(0)?.valuesArray() ?? new Float32Array(0)
+			),
 		};
 
 		// console.log('Weather data processed:', weatherData);
@@ -186,4 +194,35 @@ function calculateForecast(
 	});
 
 	return forecast.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
+}
+
+// Helper function to calculate today's high and low
+function calculateTodayHighLow(
+	times: string[],
+	temperatures: Float32Array
+): { high: number; low: number } | null {
+	const today = new Date().toISOString().split('T')[0];
+	let high = -Infinity;
+	let low = Infinity;
+	let hasData = false;
+
+	times.forEach((time, index) => {
+		const date = time.split('T')[0];
+		if (date === today) {
+			hasData = true;
+			const temp = temperatures[index];
+			high = Math.max(high, temp);
+			low = Math.min(low, temp);
+		}
+	});
+
+	if (!hasData) {
+		console.warn('No hourly data found for today:', today);
+		return null; // Return null if no data for today
+	}
+
+	return {
+		high: high === -Infinity ? 0 : high,
+		low: low === Infinity ? 0 : low,
+	};
 }

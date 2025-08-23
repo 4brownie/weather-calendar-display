@@ -51,36 +51,53 @@ const Weather: React.FC = () => {
 	}
 
 	const animationClass = getWeatherAnimation(data.current.weatherCode);
+	console.log('animationClass: ', animationClass, data.current.weatherCode);
+	const todayData = data.today || { high: 0, low: 0 };
 
 	return (
 		<div className={styles.weatherContainer}>
-			{animationClass && (
-				<div className={`weather-animation ${animationClass}`} />
-			)}
-			<h1>East Bethel, MN</h1>
-			<img
-				// src={getWeatherIcon(data.current.weatherCode)}
-				alt={getWeatherDescription(data.current.weatherCode)}
-				className={styles.weatherIcon}
-			/>
-			<p>{getWeatherDescription(data.current.weatherCode)}</p>
-			<p>Current: {data.current.temperature2m.toFixed(1)}°F</p>
-			<p>Feels Like: {data.current.apparentTemperature.toFixed(1)}°F</p>
-			<p>Humidity: {data.current.relativeHumidity2m}%</p>
-			<p>Wind Speed: {data.current.windSpeed10m.toFixed(1)} mph</p>
-			<p>Precipitation: {data.current.precipitation.toFixed(2)} inches</p>
-			<p>{data.current.isDay ? 'Day' : 'Night'}</p>
-			<h2>5-Day Forecast</h2>
-			{data.forecast.map((day, index) => (
-				<p key={index}>
-					{new Date(day.date).toLocaleDateString('en-US', {
-						weekday: 'short',
-						month: 'numeric',
-						day: 'numeric',
-					})}
-					: High {day.high.toFixed(1)}°F, Low {day.low.toFixed(1)}°F
-				</p>
-			))}
+			<div className={styles.currentContainer}>
+				<div className={styles.mainWeatherContainer}>
+					<h1>East Bethel</h1>
+					<span>{data.current.temperature2m.toFixed(1)}°F</span>
+					<span>{`${todayData.high.toFixed(0)}°F / ${todayData.low.toFixed(
+						0
+					)}°F`}</span>
+					<span>
+						Feels Like: {data.current.apparentTemperature.toFixed(1)}°F
+					</span>
+					{/* <span>Humidity: {data.current.relativeHumidity2m}%</span> */}
+				</div>
+				<div className={styles.outsideContainer}>
+					{animationClass && (
+						<div className={`weather-animation ${animationClass}`} />
+					)}
+					<img
+						// src={getWeatherIcon(data.current.weatherCode)}
+						alt={getWeatherDescription(data.current.weatherCode)}
+						className={styles.weatherIcon}
+					/>
+					<span>{getWeatherDescription(data.current.weatherCode)}</span>
+					<span>{data.current.isDay ? 'Day' : 'Night'}</span>
+				</div>
+			</div>
+			<div className={styles.fiveDayContainer}>
+				{data.forecast.map((day, index) => (
+					<div key={index} className={styles.dayForecast}>
+						<span className={styles.dayDate}>
+							{new Date(day.date).toLocaleDateString('en-US', {
+								weekday: 'short',
+								month: 'numeric',
+								day: 'numeric',
+							})}
+						</span>
+						<span className={styles.dayHigh}>
+							High: {day.high.toFixed(1)}°F
+						</span>
+						<span className={styles.dayLow}>Low: {day.low.toFixed(1)}°F</span>
+					</div>
+				))}
+			</div>
 		</div>
 	);
 };
