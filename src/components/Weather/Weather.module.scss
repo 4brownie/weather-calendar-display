@@ -6,18 +6,19 @@
 	height: 100%;
 	width: 100%;
 	padding: 10px;
-	color: #fff;
+	color: var(--text-color, #fff);
 	font-family: Arial, sans-serif;
 	text-align: center;
 	overflow: hidden;
+	background: var(--sky-color, linear-gradient(to bottom, #27214e, #1b1736));
 	transition: background-color 0.5s ease;
 
 	&.day {
-		background: linear-gradient(#87ceeb, #e0f6ff);
+		background: var(--sky-color, linear-gradient(to bottom, #87ceeb, #b6e2f8));
 	}
 
 	&.night {
-		background: linear-gradient(#111425, #3751e0);
+		background: var(--sky-color, linear-gradient(to bottom, #111425, #3751e0));
 	}
 
 	.forest {
@@ -29,8 +30,6 @@
 		z-index: 10;
 		transform: scale(1.2);
 		background-image: url('../../../public/images/forest.png');
-		// background-size: cover;
-		// background-position: bottom;
 	}
 
 	.sunMoon {
@@ -150,15 +149,9 @@
 		position: relative;
 		z-index: 300;
 
-		.outsideContainer {
-			display: flex;
-			flex-direction: column;
-		}
-
 		.mainWeatherContainer {
 			display: flex;
 			flex-direction: column;
-			justify-content: space-between;
 			width: 300px;
 
 			.currentTemp {
@@ -202,7 +195,7 @@
 	.fiveDayContainer {
 		display: flex;
 		align-items: center;
-		width: 100%;
+		width: 800px;
 		max-height: 40%;
 		overflow-y: auto;
 		position: relative;
@@ -230,7 +223,7 @@
 
 		.dayLow {
 			font-size: 1.2rem;
-			color: #87ceeb;
+			color: #fff;
 			margin-bottom: 0.2rem;
 		}
 	}

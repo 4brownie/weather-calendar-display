@@ -2,11 +2,9 @@
 import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
-import {
-	getWeatherDescription,
-	getWeatherIcon,
-	getWeatherAnimation,
-} from './utils/weatherUtils';
+import { getCloudInfo, getSkyAndTextColor } from './utils/weatherDisplayUtils';
+import { useStarAnimation } from './utils/useStarAnimation';
+import { WEATHER_IMAGES } from './utils/weatherImages';
 import './utils/animationStyles.css';
 import styles from './Weather.module.scss';
 
@@ -19,6 +17,8 @@ const Weather: React.FC = () => {
 		retry: 2,
 		retryDelay: 1000,
 	});
+	// Use star animation hook
+	useStarAnimation(data?.current?.isDay, data);
 
 	// Log errors
 	useEffect(() => {
@@ -26,48 +26,6 @@ const Weather: React.FC = () => {
 			console.error('Weather query error:', error);
 		}
 	}, [isError, error]);
-
-	// Generate stars dynamically (only for night)
-	useEffect(() => {
-		if (!data?.current || data.current.isDay) return; // Skip if no data or daytime
-
-		const count = 100; // Reduced from 500 for performance
-		const scene = document.querySelector(`.${styles.weatherContainer}`);
-		if (!scene) return;
-
-		for (let i = 0; i < count; i++) {
-			const star = document.createElement('div');
-			star.className = styles.star;
-			const x = Math.floor(Math.random() * window.innerWidth);
-			const y = Math.floor(Math.random() * window.innerHeight);
-			const duration = Math.random() * 10;
-			const size = Math.random() * 2;
-
-			star.style.left = `${x}px`;
-			star.style.top = `${y}px`;
-			star.style.width = `${1 + size}px`;
-			star.style.height = `${1 + size}px`;
-			star.style.animationDuration = `${5 + duration}s`;
-			star.style.animationDelay = `${duration}s`;
-
-			scene.appendChild(star);
-		}
-
-		// Cleanup stars on unmount or when switching to day
-		return () => {
-			const stars = scene.querySelectorAll(`.${styles.star}`);
-			stars.forEach((star) => star.remove());
-		};
-	}, [data]);
-
-	// Determine if clouds should be visible based on weather code
-	const showClouds = (weatherCode: number) => {
-		const cloudyCodes = [
-			1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77,
-			80, 81, 82, 85, 86,
-		];
-		return cloudyCodes.includes(weatherCode);
-	};
 
 	if (isLoading) {
 		return (
@@ -93,10 +51,13 @@ const Weather: React.FC = () => {
 		);
 	}
 
-	const animationClass = getWeatherAnimation(data.current.weatherCode);
 	const todayData = data.today || { high: 0, low: 0 };
-	const IconComponent = getWeatherIcon(data.current.weatherCode);
 	const isDay = data.current.isDay;
+	const { skyColor, textColor } = getSkyAndTextColor(data.current.time);
+	const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
+		data.current.weatherCode
+	);
+	console.log('weatherCode: ', data.current.weatherCode);
 
 	return (
 		<div
@@ -110,7 +71,7 @@ const Weather: React.FC = () => {
 			<div
 				className={`${styles.sunMoon} ${isDay ? styles.day : styles.night}`}
 			/>
-			{showClouds(data.current.weatherCode) && (
+			{showClouds && (
 				<>
 					<div className={`${styles.cloud} ${styles.cloud1}`} />
 					<div className={`${styles.cloud} ${styles.cloud2}`} />
@@ -137,35 +98,24 @@ const Weather: React.FC = () => {
 						</span>
 					</div>
 				</div>
-				<div className={styles.outsideContainer}>
-					{animationClass && (
-						<div className={`weather-animation ${animationClass}`} />
-					)}
-					<IconComponent
-						width='100'
-						height='100'
-						className={styles.weatherIcon}
-					/>
-					<span>{getWeatherDescription(data.current.weatherCode)}</span>
-					<span>{isDay ? 'Day' : 'Night'}</span>
+
+				<div className={styles.fiveDayContainer}>
+					{data.forecast.map((day, index) => (
+						<div key={index} className={styles.dayForecast}>
+							<span className={styles.dayDate}>
+								{new Date(day.date).toLocaleDateString('en-US', {
+									weekday: 'short',
+									month: 'numeric',
+									day: 'numeric',
+								})}
+							</span>
+							<span className={styles.dayHigh}>
+								High: {day.high.toFixed(0)}°F
+							</span>
+							<span className={styles.dayLow}>Low: {day.low.toFixed(0)}°F</span>
+						</div>
+					))}
 				</div>
-			</div>
-			<div className={styles.fiveDayContainer}>
-				{data.forecast.map((day, index) => (
-					<div key={index} className={styles.dayForecast}>
-						<span className={styles.dayDate}>
-							{new Date(day.date).toLocaleDateString('en-US', {
-								weekday: 'short',
-								month: 'numeric',
-								day: 'numeric',
-							})}
-						</span>
-						<span className={styles.dayHigh}>
-							High: {day.high.toFixed(0)}°F
-						</span>
-						<span className={styles.dayLow}>Low: {day.low.toFixed(0)}°F</span>
-					</div>
-				))}
 			</div>
 		</div>
 	);
