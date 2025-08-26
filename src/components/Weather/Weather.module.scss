@@ -1,4 +1,7 @@
-// src/components/Weather/Weather.module.scss
+// Define SCSS variables
+$cloud-base-width: 200px;
+$cloud-translate-time: 240s;
+
 .weatherContainer {
 	position: relative;
 	display: flex;
@@ -10,15 +13,15 @@
 	font-family: Arial, sans-serif;
 	text-align: center;
 	overflow: hidden;
-	background: var(--sky-color, linear-gradient(to bottom, #27214e, #1b1736));
+	background: linear-gradient(to bottom, #27214e, #1b1736);
 	transition: background-color 0.5s ease;
 
 	&.day {
-		background: var(--sky-color, linear-gradient(to bottom, #87ceeb, #b6e2f8));
+		background: linear-gradient(to bottom, #87ceeb, #b6e2f8);
 	}
 
 	&.night {
-		background: var(--sky-color, linear-gradient(to bottom, #111425, #3751e0));
+		background: linear-gradient(to bottom, #111425, #3751e0);
 	}
 
 	.forest {
@@ -29,7 +32,7 @@
 		height: 200px;
 		z-index: 10;
 		transform: scale(1.2);
-		background-image: url('../../../public/images/forest.png');
+		background-image: url('../../assets/images/forest.png');
 	}
 
 	.sunMoon {
@@ -89,54 +92,65 @@
 		left: 0;
 		z-index: 200;
 		animation: animateCloud linear infinite;
+		background-size: contain; // Preserves aspect ratio and fits within the div
+		background-repeat: no-repeat; // Prevents tiling
+		height: 15vh;
+		max-width: 40vw;
+		overflow: visible;
+		width: $cloud-base-width;
 
 		&.cloud1 {
 			max-width: 600px;
 			top: 0;
-			animation-duration: 50s;
-			background-image: url('../../../public/images/cloud1.png');
+			animation-duration: $cloud-translate-time;
+			animation-delay: -30s;
+			background-image: url('../../assets/images/cloud1.png');
 		}
 		&.cloud2 {
 			max-width: 500px;
 			top: 0;
-			animation-duration: 35s;
-			background-image: url('../../../public/images/cloud2.png');
+			animation-duration: $cloud-translate-time;
+			animation-delay: -1s;
+			background-image: url('../../assets/images/cloud2.png');
 		}
 		&.cloud3 {
 			max-width: 600px;
 			top: 0;
-			animation-duration: 80s;
-			background-image: url('../../../public/images/cloud3.png');
+			animation-duration: $cloud-translate-time;
+			animation-delay: -70s;
+			background-image: url('../../assets/images/cloud3.png');
 		}
 		&.cloud4 {
 			max-width: 300px;
-			top: 200px;
-			animation-duration: 70s;
+			top: 0;
+			animation-duration: $cloud-translate-time;
 			animation-delay: -20s;
-			background-image: url('../../../public/images/cloud1.png');
+			background-image: url('../../assets/images/cloud1.png');
 		}
 		&.cloud5 {
 			max-width: 500px;
-			top: 150px;
-			animation-duration: 70s;
-			animation-delay: -5s;
-			background-image: url('../../../public/images/cloud2.png');
+			top: 0;
+			animation-duration: $cloud-translate-time;
+			animation-delay: -45s;
+			background-image: url('../../assets/images/cloud2.png');
 		}
 		&.cloud6 {
 			max-width: 400px;
-			top: 75px;
-			animation-duration: 30s;
-			animation-delay: -10s;
-			background-image: url('../../../public/images/cloud3.png');
+			top: 0;
+			animation-duration: $cloud-translate-time;
+			animation-delay: -35s;
+			background-image: url('../../assets/images/cloud3.png');
 		}
 	}
 
 	@keyframes animateCloud {
 		0% {
-			transform: translateX(-100%) scale(1);
+			left: -10%;
+			transform: scale(1);
 		}
 		100% {
-			transform: translateX(400%) scale(1.5);
+			left: 110%;
+			transform: scale(1.5);
 		}
 	}
 

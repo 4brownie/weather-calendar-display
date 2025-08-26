@@ -7,6 +7,7 @@ import { useStarAnimation } from './utils/useStarAnimation';
 import { WEATHER_IMAGES } from './utils/weatherImages';
 import './utils/animationStyles.css';
 import styles from './Weather.module.scss';
+import classNames from 'classnames';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -54,31 +55,58 @@ const Weather: React.FC = () => {
 	const todayData = data.today || { high: 0, low: 0 };
 	const isDay = data.current.isDay;
 	const { skyColor, textColor } = getSkyAndTextColor(data.current.time);
-	const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
-		data.current.weatherCode
-	);
+	const { show: showClouds, opacity: cloudOpacity } = {
+		show: true,
+		opacity: 1,
+	};
+	// const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
+	// 	data.current.weatherCode
+	// );
 	console.log('weatherCode: ', data.current.weatherCode);
 
 	return (
 		<div
 			id='weather-container'
-			className={`${styles.weatherContainer} ${
-				isDay ? styles.day : styles.night
-			}`}
+			className={classNames(styles.weatherContainer, {
+				[styles.day]: isDay,
+				[styles.night]: !isDay,
+			})}
+			style={{ background: skyColor, color: textColor }}
 		>
 			{/* Background Elements */}
 			<div className={styles.forest} />
 			<div
-				className={`${styles.sunMoon} ${isDay ? styles.day : styles.night}`}
+				className={classNames(styles.sunMoon, {
+					[styles.day]: isDay,
+					[styles.night]: !isDay,
+				})}
 			/>
 			{showClouds && (
 				<>
-					<div className={`${styles.cloud} ${styles.cloud1}`} />
-					<div className={`${styles.cloud} ${styles.cloud2}`} />
-					<div className={`${styles.cloud} ${styles.cloud3}`} />
-					<div className={`${styles.cloud} ${styles.cloud4}`} />
-					<div className={`${styles.cloud} ${styles.cloud5}`} />
-					<div className={`${styles.cloud} ${styles.cloud6}`} />
+					<div
+						className={classNames(styles.cloud, styles.cloud1)}
+						style={{ opacity: cloudOpacity }}
+					/>
+					<div
+						className={classNames(styles.cloud, styles.cloud2)}
+						style={{ opacity: cloudOpacity }}
+					/>
+					<div
+						className={classNames(styles.cloud, styles.cloud3)}
+						style={{ opacity: cloudOpacity }}
+					/>
+					<div
+						className={classNames(styles.cloud, styles.cloud4)}
+						style={{ opacity: cloudOpacity }}
+					/>
+					<div
+						className={classNames(styles.cloud, styles.cloud5)}
+						style={{ opacity: cloudOpacity }}
+					/>
+					<div
+						className={classNames(styles.cloud, styles.cloud6)}
+						style={{ opacity: cloudOpacity }}
+					/>
 				</>
 			)}
 
