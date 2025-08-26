@@ -4,10 +4,10 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
 import { getCloudInfo, getSkyAndTextColor } from './utils/weatherDisplayUtils';
 import { useStarAnimation } from './utils/useStarAnimation';
-import { WEATHER_IMAGES } from './utils/weatherImages';
 import './utils/animationStyles.css';
 import styles from './Weather.module.scss';
 import classNames from 'classnames';
+import Moon from './Moon';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -52,18 +52,12 @@ const Weather: React.FC = () => {
 		);
 	}
 
-	const todayData = data.today || { high: 0, low: 0 };
+	const todayData = data.today || { high: 0, low: 0, sunrise: '', sunset: '' };
 	const isDay = data.current.isDay;
 	const { skyColor, textColor } = getSkyAndTextColor(data.current.time);
-	const { show: showClouds, opacity: cloudOpacity } = {
-		show: true,
-		opacity: 1,
-	};
-	// const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
-	// 	data.current.weatherCode
-	// );
-	console.log('weatherCode: ', data.current.weatherCode);
-
+	const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
+		data.current.weatherCode
+	);
 	return (
 		<div
 			id='weather-container'
@@ -75,11 +69,11 @@ const Weather: React.FC = () => {
 		>
 			{/* Background Elements */}
 			<div className={styles.forest} />
-			<div
-				className={classNames(styles.sunMoon, {
-					[styles.day]: isDay,
-					[styles.night]: !isDay,
-				})}
+			<Moon
+				isNight={!isDay}
+				currentTime={new Date(data.current.time)}
+				sunrise={todayData.sunrise ? new Date(todayData.sunrise).getTime() : 0}
+				sunset={todayData.sunset ? new Date(todayData.sunset).getTime() : 0}
 			/>
 			{showClouds && (
 				<>
@@ -113,7 +107,7 @@ const Weather: React.FC = () => {
 			{/* Weather Information */}
 			<div className={styles.currentContainer}>
 				<div className={styles.mainWeatherContainer}>
-					<span className={styles.weatherHeader}>East Bethel</span>
+					<span className={styles.weatherHeader}></span>
 					<span className={styles.currentTemp}>
 						{data.current.temperature2m.toFixed(0)}°F
 					</span>

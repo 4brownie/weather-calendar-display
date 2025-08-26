@@ -1,4 +1,5 @@
 // src/services/weatherService.ts
+import axios from 'axios';
 import { fetchWeatherApi } from 'openmeteo';
 
 interface WeatherData {
@@ -40,6 +41,8 @@ interface WeatherData {
 	today: {
 		high: number;
 		low: number;
+		sunrise: string;
+		sunset: string;
 	} | null;
 }
 
@@ -47,55 +50,61 @@ export const fetchWeather = async (
 	lat: number = 45.3194,
 	lon: number = -93.2024
 ): Promise<WeatherData> => {
-	const url = 'https://api.open-meteo.com/v1/forecast';
-	const params = {
-		latitude: [lat],
-		longitude: [lon],
-		current: [
-			'wind_speed_10m',
-			'wind_direction_10m',
-			'temperature_2m',
-			'relative_humidity_2m',
-			'apparent_temperature',
-			'is_day',
-			'precipitation',
-			'rain',
-			'showers',
-			'snowfall',
-			'weather_code',
-		],
-		hourly: [
-			'temperature_2m',
-			'weather_code',
-			'rain',
-			'relative_humidity_2m',
-			'apparent_temperature',
-			'precipitation_probability',
-			'precipitation',
-			'showers',
-			'snowfall',
-			'snow_depth',
-			'visibility',
-			'wind_speed_10m',
-		],
-		temperature_unit: 'fahrenheit',
-		wind_speed_unit: 'mph',
-		precipitation_unit: 'inch',
-	};
+	const weatherUrl = 'https://api.open-meteo.com/v1/forecast';
+	const sunriseUrl = `https://api.sunrise-sunset.org/json?lat=${lat}&lng=${lon}&formatted=0`;
 
-	// console.log('Fetching weather for:', { lat, lon }, 'with params:', params);
 	try {
-		const responses = await fetchWeatherApi(url, params);
-		const response = responses[0];
+		// Fetch weather data from Open-Meteo
+		const weatherResponses = await fetchWeatherApi(weatherUrl, {
+			latitude: [lat],
+			longitude: [lon],
+			current: [
+				'wind_speed_10m',
+				'wind_direction_10m',
+				'temperature_2m',
+				'relative_humidity_2m',
+				'apparent_temperature',
+				'is_day',
+				'precipitation',
+				'rain',
+				'showers',
+				'snowfall',
+				'weather_code',
+			],
+			hourly: [
+				'temperature_2m',
+				'weather_code',
+				'rain',
+				'relative_humidity_2m',
+				'apparent_temperature',
+				'precipitation_probability',
+				'precipitation',
+				'showers',
+				'snowfall',
+				'snow_depth',
+				'visibility',
+				'wind_speed_10m',
+			],
+			daily: [], // Removed sunrise/sunset since we're using the new API
+			temperature_unit: 'fahrenheit',
+			wind_speed_unit: 'mph',
+			precipitation_unit: 'inch',
+			timezone: 'America/Chicago',
+		});
+		const weatherResponse = weatherResponses[0];
 
-		const current = response.current();
-		const hourly = response.hourly();
+		// Fetch sunrise/sunset data
+		const sunriseResponse = await axios.get(sunriseUrl);
+		const { sunrise, sunset } = sunriseResponse.data.results;
+
+		const current = weatherResponse.current();
+		const hourly = weatherResponse.hourly();
 
 		if (!current || !hourly) {
 			throw new Error('Invalid response: current or hourly data missing');
 		}
 
-		const utcOffsetSeconds = response.utcOffsetSeconds();
+		const utcOffsetSeconds = weatherResponse.utcOffsetSeconds();
 		const weatherData: WeatherData = {
 			current: {
 				time: new Date(
@@ -139,13 +148,15 @@ export const fetchWeather = async (
 				hourly.variables(0)?.valuesArray() ?? new Float32Array(0),
 				hourly.variables(1)?.valuesArray() ?? new Float32Array(0)
 			),
-			today: calculateTodayHighLow(
+			today: calculateTodayData(
 				getHourlyTimes(hourly, utcOffsetSeconds),
-				hourly.variables(0)?.valuesArray() ?? new Float32Array(0)
+				hourly.variables(0)?.valuesArray() ?? new Float32Array(0),
+				{ sunrise, sunset }, // Pass sunrise/sunset from new API
+				utcOffsetSeconds
 			),
 		};
 
-		// console.log('Weather data processed:', weatherData);
+		console.log('Weather data processed:', weatherData);
 		return weatherData;
 	} catch (error) {
 		console.error('Fetch error:', error);
@@ -193,14 +204,13 @@ function calculateForecast(
 		const date = time.split('T')[0];
 		if (date > today && date <= fiveDaysLater.toISOString().split('T')[0]) {
 			const temp = temperatures[index];
-			const code = weatherCodes[index] || 0; // Default to 0 if undefined
+			const code = weatherCodes[index] || 0;
 			if (!tempMap.has(date)) {
 				tempMap.set(date, { high: temp, low: temp, weatherCode: code });
 			} else {
 				const dayData = tempMap.get(date)!;
 				dayData.high = Math.max(dayData.high, temp);
 				dayData.low = Math.min(dayData.low, temp);
-				// Use the most frequent weather code (simplified: take the last code for now)
 				dayData.weatherCode = code;
 			}
 		}
@@ -218,19 +228,21 @@ function calculateForecast(
 	return forecast.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
 }
 
-// Helper function to calculate today's high and low
-function calculateTodayHighLow(
+// Helper function to calculate today's high, low, sunrise, and sunset
+function calculateTodayData(
 	times: string[],
-	temperatures: Float32Array
-): { high: number; low: number } | null {
-	const today = new Date().toISOString().split('T')[0];
+	temperatures: Float32Array,
+	sunData: { sunrise: string; sunset: string }, // Updated parameter
+	utcOffsetSeconds: number
+): { high: number; low: number; sunrise: string; sunset: string } | null {
+	const todayStr = new Date().toISOString().split('T')[0];
 	let high = -Infinity;
 	let low = Infinity;
 	let hasData = false;
 
 	times.forEach((time, index) => {
 		const date = time.split('T')[0];
-		if (date === today) {
+		if (date === todayStr) {
 			hasData = true;
 			const temp = temperatures[index];
 			high = Math.max(high, temp);
@@ -239,12 +251,16 @@ function calculateTodayHighLow(
 	});
 
 	if (!hasData) {
-		console.warn('No hourly data found for today:', today);
-		return null; // Return null if no data for today
+		console.warn('No hourly data found for today:', todayStr);
+		return null;
 	}
+
+	const { sunrise, sunset } = sunData;
 
 	return {
 		high: high === -Infinity ? 0 : high,
 		low: low === Infinity ? 0 : low,
+		sunrise,
+		sunset,
 	};
 }
