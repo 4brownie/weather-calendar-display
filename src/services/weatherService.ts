@@ -89,7 +89,6 @@ export const fetchWeather = async (
 			temperature_unit: 'fahrenheit',
 			wind_speed_unit: 'mph',
 			precipitation_unit: 'inch',
-			timezone: 'America/Chicago',
 		});
 		const weatherResponse = weatherResponses[0];
 
@@ -105,6 +104,7 @@ export const fetchWeather = async (
 		}
 
 		const utcOffsetSeconds = weatherResponse.utcOffsetSeconds();
+
 		const weatherData: WeatherData = {
 			current: {
 				time: new Date(
@@ -156,7 +156,6 @@ export const fetchWeather = async (
 			),
 		};
 
-		console.log('Weather data processed:', weatherData);
 		return weatherData;
 	} catch (error) {
 		console.error('Fetch error:', error);

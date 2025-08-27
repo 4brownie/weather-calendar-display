@@ -7,7 +7,7 @@ import { useStarAnimation } from './utils/useStarAnimation';
 import './utils/animationStyles.css';
 import styles from './Weather.module.scss';
 import classNames from 'classnames';
-import Moon from './Moon';
+import SunMoon from './SunMoon';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -69,7 +69,7 @@ const Weather: React.FC = () => {
 		>
 			{/* Background Elements */}
 			<div className={styles.forest} />
-			<Moon
+			<SunMoon
 				isNight={!isDay}
 				currentTime={new Date(data.current.time)}
 				sunrise={todayData.sunrise ? new Date(todayData.sunrise).getTime() : 0}
