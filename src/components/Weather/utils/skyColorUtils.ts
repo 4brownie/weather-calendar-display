@@ -1,5 +1,3 @@
-// src/components/Weather/utils/skyColorUtils.ts
-
 import { calculateLuminance, darkenColor } from './colorUtils';
 import { WEATHER_COLOR_MAP } from './weatherConditions';
 

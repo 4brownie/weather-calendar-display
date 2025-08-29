@@ -32,19 +32,19 @@
 }
 @keyframes sunMoonRising {
 	0% {
-		transform: translateY(0); // Start at initial top (e.g., 300px)
+		transform: translateY(300px); // Start at initial top 300px
 	}
 	100% {
-		transform: translateY(-290px); // Move to top: 10px (300px - 290px)
+		transform: translateY(10px); // Move to top: 10px
 	}
 }
 
 @keyframes sunMoonSetting {
 	0% {
-		transform: translateY(-290px); // Start at top: 10px
+		transform: translateY(10px); // Start at top: 10px
 	}
 	100% {
-		transform: translateY(0); // Move to bottom: 300px
+		transform: translateY(300px); // Move to bottom: 300px
 	}
 }
 
@@ -63,4 +63,65 @@
 	width: '100%';
 	height: '100%';
 	background-color: 'yellow';
+}
+
+.moon {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	position: relative;
+	background: radial-gradient(circle at center, white 80%, #0e1a30 100%);
+	box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* --- Moon Background (behind glow) --- */
+.moon::after {
+	content: '';
+	background: #c7938b;
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	z-index: -1;
+}
+
+/* 🌑 New Moon (invisible) */
+.moon.new {
+	background: #0e1a30;
+	box-shadow: none;
+}
+
+/* 🌒 Waxing Crescent */
+.moon.crescent {
+	background: radial-gradient(circle at 30% center, #0e1a30 60%, white 65%);
+}
+
+/* 🌓 First Quarter */
+.moon.first-quarter {
+	background: linear-gradient(to right, #0e1a30 50%, white 55%);
+}
+
+/* 🌔 Waxing Gibbous */
+.moon.gibbous {
+	background: radial-gradient(circle at 75% center, white 70%, #0e1a30 75%);
+}
+
+/* 🌕 Full Moon */
+.moon.full {
+	background: radial-gradient(circle at center, white 90%, #f5f5dc 100%);
+	box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+}
+
+/* 🌗 Last Quarter */
+.moon.last-quarter {
+	background: linear-gradient(to left, #0e1a30 50%, white 55%);
+}
+
+/* 🌖 Waning Gibbous (left side mostly lit, right side slim dark) */
+.moon.waning-gibbous {
+	background: radial-gradient(circle at 30% center, white 70%, #0e1a30 75%);
+}
+
+/* 🌘 Waning Crescent */
+.moon.waning-crescent {
+	background: radial-gradient(circle at 75% center, white 50%, #0e1a30 55%);
 }

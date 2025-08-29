@@ -28,6 +28,7 @@
 		"quotes": ["error", "single"], // Enforce single quotes for strings
 		"@typescript-eslint/no-explicit-any": "off",
 		"@typescript-eslint/no-non-null-assertion": "off",
+		"react/no-unknown-property": "off",
 
 		// React-specific rules
 		"react/prop-types": "off", // Turn off prop-types check for TypeScript projects

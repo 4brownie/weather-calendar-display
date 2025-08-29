@@ -1,28 +1,9 @@
 import React, { useLayoutEffect, useState } from 'react';
 import classNames from 'classnames';
 import styles from './SunMoon.module.scss';
-import { getMoonPhase, LunarPhase } from '../utils/moonUtils';
+import { getMoonPhase } from '../utils/moonUtils';
+import { Moon } from './moon';
 const cx = classNames.bind(styles);
-
-// Map LunarPhase to CSS styles for moon phases
-const moonPhaseStyles: Partial<Record<LunarPhase, React.CSSProperties>> = {
-	[LunarPhase.NEW]: { opacity: 0 },
-	[LunarPhase.WAXING_CRESCENT]: {
-		boxShadow: 'inset -30px 0 0 rgba(0, 0, 0, 0.9)',
-	},
-	[LunarPhase.FIRST_QUARTER]: { clipPath: 'circle(50% at 0 50%)' },
-	[LunarPhase.WAXING_GIBBOUS]: {
-		boxShadow: 'inset -15px 0 0 rgba(0, 0, 0, 0.9)',
-	},
-	[LunarPhase.FULL]: {},
-	[LunarPhase.WANING_GIBBOUS]: {
-		boxShadow: 'inset 15px 0 0 rgba(0, 0, 0, 0.9)',
-	},
-	[LunarPhase.LAST_QUARTER]: { clipPath: 'circle(50% at 100% 50%)' },
-	[LunarPhase.WANING_CRESCENT]: {
-		boxShadow: 'inset 30px 0 0 rgba(0, 0, 0, 0.9)',
-	},
-};
 
 interface SunMoonProps {
 	currentTime: Date;
@@ -51,7 +32,6 @@ const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 	const timeSinceSunset = now - sunset;
 
 	const phase = getMoonPhase(currentTime);
-	const moonStyle = moonPhaseStyles[phase] || {};
 
 	let percentDayComplete = 0;
 	let percentNightComplete = 0;
@@ -101,19 +81,6 @@ const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 		'--duration': `${duration}s`,
 	} as React.CSSProperties;
 
-	const moonDivStyle = {
-		width: '100%',
-		height: '100%',
-		backgroundImage: 'url(/moon.png)',
-		backgroundSize: '125px 125px',
-		backgroundPosition: 'center center',
-		borderRadius: '50%',
-		...moonStyle,
-		backgroundColor: 'white',
-		display: 'block',
-		outline: '1px solid black',
-	} as React.CSSProperties;
-
 	return (
 		<div
 			className={cx(styles.sunMoon, {
@@ -124,10 +91,10 @@ const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 			})}
 			style={sunMoonStyle}
 		>
-			{!isDay ? (
-				<div style={moonDivStyle} />
-			) : (
+			{isDay ? (
 				<div className={styles.sunDivStyle} />
+			) : (
+				<Moon phase={phase.toLowerCase().replace('_', '-') as any} />
 			)}
 		</div>
 	);

@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
-import { getCloudInfo } from './utils/weatherDisplayUtils';
+import { getCloudInfo } from './utils/cloudUtils';
 import { useStarAnimation } from './utils/useStarAnimation';
 import './utils/animationStyles.css';
 import styles from './Weather.module.scss';

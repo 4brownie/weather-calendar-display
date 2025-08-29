@@ -1,4 +1,3 @@
-// src/components/GoogleCalendar/GoogleCalendar.tsx
 import React from 'react';
 import styles from './GoogleCalendar.module.scss';
 
