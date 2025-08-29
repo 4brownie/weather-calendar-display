@@ -1,12 +1,12 @@
-// src/components/Weather/SunMoon.tsx
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import classNames from 'classnames';
-import styles from './Weather.module.scss';
+import styles from './SunMoon.module.scss';
 import { getMoonPhase, LunarPhase } from './utils/moonUtils';
+const cx = classNames.bind(styles);
 
 // Map LunarPhase to CSS styles for moon phases
 const moonPhaseStyles: Partial<Record<LunarPhase, React.CSSProperties>> = {
-	[LunarPhase.NEW]: { opacity: 0 }, // Invisible
+	[LunarPhase.NEW]: { opacity: 0 },
 	[LunarPhase.WAXING_CRESCENT]: {
 		boxShadow: 'inset -30px 0 0 rgba(0, 0, 0, 0.9)',
 	},
@@ -14,7 +14,7 @@ const moonPhaseStyles: Partial<Record<LunarPhase, React.CSSProperties>> = {
 	[LunarPhase.WAXING_GIBBOUS]: {
 		boxShadow: 'inset -15px 0 0 rgba(0, 0, 0, 0.9)',
 	},
-	[LunarPhase.FULL]: {}, // Full image, no shadow
+	[LunarPhase.FULL]: {},
 	[LunarPhase.WANING_GIBBOUS]: {
 		boxShadow: 'inset 15px 0 0 rgba(0, 0, 0, 0.9)',
 	},
@@ -25,126 +25,130 @@ const moonPhaseStyles: Partial<Record<LunarPhase, React.CSSProperties>> = {
 };
 
 interface SunMoonProps {
-	isNight: boolean;
+	// isNight: boolean;
 	currentTime: Date;
-	sunrise: number; // Unix timestamp in ms
-	sunset: number; // Unix timestamp in ms
+	sunrise: number;
+	sunset: number;
 }
 
 const SunMoon: React.FC<SunMoonProps> = ({
-	isNight,
+	// isNight,
 	currentTime,
 	sunrise,
 	sunset,
 }) => {
-	const [isDayTime, setIsDayTime] = useState(false);
-	const [initialTop, setInitialTop] = useState(300); // Default to 300px
-
-	useLayoutEffect(() => {
-		// Set initial top before render
-		const now = currentTime.getTime();
-		if (sunrise && sunset) {
-			const isDay = now >= sunrise && now < sunset;
-			setIsDayTime(isDay);
-
-			let adjustedSunrise = sunrise;
-			if (sunrise < sunset) {
-				adjustedSunrise += 24 * 60 * 60 * 1000; // Next sunrise
-			}
-
-			let progress = 0;
-			if (isDay) {
-				const timeSinceSunrise = now - sunrise;
-				progress = Math.min(
-					Math.max(timeSinceSunrise / (sunset - sunrise), 0),
-					1
-				);
-			} else if (isNight) {
-				const timeSinceSunset = now - sunset;
-				if (timeSinceSunset >= 0) {
-					progress = Math.min(
-						Math.max(timeSinceSunset / (adjustedSunrise - sunset), 0),
-						1
-					);
-				}
-			}
-
-			let offset = 0;
-			if (progress <= 0.5) {
-				offset = -290 * (progress / 0.5); // Rise to top: 10px
-			} else {
-				offset = -290 * ((1 - progress) / 0.5); // Fall back to top: 300px
-			}
-			setInitialTop(300 + offset); // Calculate initial top position
-		}
-	}, [currentTime, sunrise, sunset, isNight]);
-
+	const [animationDirection, setAnimationDirection] = useState<
+		'rising' | 'setting'
+	>('rising');
+	const dayMilliSeconds = 24 * 60 * 60 * 1000;
 	let duration = 36000;
-	let animationDelay = 0;
-	let adjustedSunrise = sunrise;
+	const totalDaylight = sunset - sunrise;
+	const totalNightLight = dayMilliSeconds - totalDaylight;
 
-	if (sunrise && sunset) {
-		if (sunrise < sunset) {
-			adjustedSunrise += 24 * 60 * 60 * 1000;
+	const now = currentTime.getTime();
+	const isDay = now > sunrise && now < sunset;
+
+	const midnight = new Date(currentTime);
+	midnight.setHours(0, 0, 0, 0); // Set to midnight of the same day
+	const mSecondsFromMidnight = now - midnight.getTime();
+	const timeSinceSunrise = now - sunrise;
+	const timeSinceSunset = now - sunset;
+	const timeToMidnight = midnight.getTime() - sunset;
+	const timeAfterMidnightToSunrise = sunrise - midnight.getTime();
+	const phase = getMoonPhase(currentTime);
+	const moonStyle = moonPhaseStyles[phase] || {};
+
+	let percentDayComplete = 0;
+	let percentNightComplete = 0;
+
+	if (isDay) {
+		percentDayComplete = timeSinceSunrise / totalDaylight;
+	} else {
+		// If after sunset but before midnight, calculate percent night based on time to midnight
+		if (timeSinceSunset < 0) {
+			percentNightComplete =
+				(timeToMidnight + timeSinceSunset) / totalNightLight;
 		}
-
-		if (isDayTime) {
-			duration = (sunset - sunrise) / 1000;
-			const timeSinceSunrise = currentTime.getTime() - sunrise;
-			const progress = Math.min(
-				Math.max(timeSinceSunrise / (sunset - sunrise), 0),
-				1
-			);
-			animationDelay = -progress * duration;
-		} else if (isNight) {
-			duration = (adjustedSunrise - sunset) / 1000;
-			const timeSinceSunset = currentTime.getTime() - sunset;
-			if (timeSinceSunset >= 0) {
-				const progress = Math.min(
-					Math.max(timeSinceSunset / (adjustedSunrise - sunset), 0),
-					1
-				);
-				animationDelay = -progress * duration;
-			}
+		// If after midnight, calculate percent night based on time after midnight
+		else if (
+			timeSinceSunset >= 0 &&
+			timeSinceSunset < timeAfterMidnightToSunrise
+		) {
+			percentNightComplete = timeSinceSunset / totalNightLight;
+		}
+		// If after sunrise, reset percent for the new day
+		else if (timeSinceSunset >= timeAfterMidnightToSunrise) {
+			percentNightComplete = 0;
 		}
 	}
 
-	const phase = getMoonPhase(currentTime); // Returns LunarPhase enum
-	const moonStyle = moonPhaseStyles[phase] || {}; // Default to full moon
+	useEffect(() => {
+		console.log('isDay: ', isDay);
+		console.log('now: ', now);
+		console.log('sunrise: ', sunrise);
+		console.log('sunset: ', sunset);
+		console.log('mSecondsFromMidnight: ', mSecondsFromMidnight);
+		console.log('animationDirection: ', animationDirection);
+		console.log('mSecondsFromMidnight: ', mSecondsFromMidnight);
+		console.log('percentDayComplete: ', percentDayComplete);
+		console.log('percentNightComplete: ', percentNightComplete);
+		console.log('timeSinceSunrise: ', timeSinceSunrise / 3600000);
+		console.log('timeSinceSunset: ', timeSinceSunset / 3600000);
+		console.log('xxxxxxxx ', now / sunrise);
+	}, []);
+
+	useLayoutEffect(() => {
+		let progress = 0;
+
+		if (isDay) {
+			progress = Math.min(percentDayComplete, 1);
+		} else {
+			progress = Math.min(percentNightComplete, 1);
+		}
+
+		setAnimationDirection(progress <= 0.5 ? 'rising' : 'setting');
+	}, [isDay, percentDayComplete, percentNightComplete]);
+
+	if (sunrise && sunset && !isNaN(sunrise) && !isNaN(sunset)) {
+		if (isDay) {
+			duration = totalDaylight > 0 ? totalDaylight / 1000 : 36000;
+		} else {
+			duration = totalNightLight > 0 ? totalNightLight / 1000 : 36000;
+		}
+	}
 
 	const sunMoonStyle = {
 		'--duration': `${duration}s`,
-		'--animation-delay': `${animationDelay}s`,
-		'--initial-top': `${initialTop}px`, // Pass initial top as CSS variable
-		animationDelay: '0.1s', // Ensure animation delay applies
 	} as React.CSSProperties;
 
 	const moonDivStyle = {
 		width: '100%',
 		height: '100%',
 		backgroundImage: 'url(/moon.png)',
-		backgroundSize: '100% 100%', // Stretch to fill
+		backgroundSize: '125px 125px',
 		backgroundPosition: 'center center',
 		borderRadius: '50%',
-		...moonStyle, // Apply phase-specific styles
-		backgroundColor: 'white', // Fallback background
-		display: 'block', // Ensure visibility
-		outline: '1px solid red', // Debug border to check position
+		...moonStyle,
+		backgroundColor: 'white',
+		display: 'block',
+		outline: '1px solid black',
 	} as React.CSSProperties;
-
-	if (!isDayTime && !isNight) {
-		return null;
-	}
 
 	return (
 		<div
-			className={classNames(styles.sunMoon, {
-				[styles.day]: isDayTime,
-				[styles.night]: isNight,
+			className={cx(styles.sunMoon, {
+				[styles.day]: isDay,
+				[styles.night]: !isDay,
+				[styles.rising]: animationDirection === 'rising',
+				[styles.setting]: animationDirection === 'setting',
 			})}
 			style={sunMoonStyle}
 		>
-			{isNight && <div style={moonDivStyle} />}
+			{!isDay ? (
+				<div style={moonDivStyle} />
+			) : (
+				<div className={styles.sunDivStyle} />
+			)}
 		</div>
 	);
 };

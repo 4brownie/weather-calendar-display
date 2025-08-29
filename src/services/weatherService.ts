@@ -47,14 +47,15 @@ interface WeatherData {
 }
 
 export const fetchWeather = async (
-	lat: number = 45.3194,
-	lon: number = -93.2024
+	lat = 45.3194,
+	lon = -93.2024
 ): Promise<WeatherData> => {
+	//TODO - set tzid to auto populate
+	//TODO - set lat and lon to auto populate with wifi signin
 	const weatherUrl = 'https://api.open-meteo.com/v1/forecast';
-	const sunriseUrl = `https://api.sunrise-sunset.org/json?lat=${lat}&lng=${lon}&formatted=0`;
+	const sunriseUrl = `https://api.sunrise-sunset.org/json?lat=${lat}&lng=${lon}&formatted=0&tzid=America/Chicago`;
 
 	try {
-		// Fetch weather data from Open-Meteo
 		const weatherResponses = await fetchWeatherApi(weatherUrl, {
 			latitude: [lat],
 			longitude: [lon],
@@ -95,7 +96,8 @@ export const fetchWeather = async (
 		// Fetch sunrise/sunset data
 		const sunriseResponse = await axios.get(sunriseUrl);
 		const { sunrise, sunset } = sunriseResponse.data.results;
-
+		console.log('Weather API Response:', weatherResponse.current());
+		console.log('Sunrise API Response:', sunriseResponse.data.results);
 		const current = weatherResponse.current();
 		const hourly = weatherResponse.hourly();
 
@@ -151,8 +153,7 @@ export const fetchWeather = async (
 			today: calculateTodayData(
 				getHourlyTimes(hourly, utcOffsetSeconds),
 				hourly.variables(0)?.valuesArray() ?? new Float32Array(0),
-				{ sunrise, sunset }, // Pass sunrise/sunset from new API
-				utcOffsetSeconds
+				{ sunrise, sunset }
 			),
 		};
 
@@ -231,8 +232,7 @@ function calculateForecast(
 function calculateTodayData(
 	times: string[],
 	temperatures: Float32Array,
-	sunData: { sunrise: string; sunset: string }, // Updated parameter
-	utcOffsetSeconds: number
+	sunData: { sunrise: string; sunset: string }
 ): { high: number; low: number; sunrise: string; sunset: string } | null {
 	const todayStr = new Date().toISOString().split('T')[0];
 	let high = -Infinity;

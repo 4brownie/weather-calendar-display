@@ -1,0 +1,57 @@
+{
+	"parser": "@typescript-eslint/parser",
+	"parserOptions": {
+		"ecmaVersion": 2020,
+		"sourceType": "module",
+		"ecmaFeatures": {
+			"jsx": true
+		}
+	},
+	"env": {
+		"browser": true,
+		"es2021": true,
+		"node": true
+	},
+	"extends": [
+		"eslint:recommended",
+		"plugin:react/recommended",
+		"plugin:react-hooks/recommended",
+		"plugin:@typescript-eslint/recommended",
+		"plugin:jsx-a11y/recommended"
+	],
+	"plugins": ["react", "react-hooks", "@typescript-eslint", "jsx-a11y"],
+	"rules": {
+		// General ESLint rules
+		"no-console": "off", // Warn on console logs
+		"no-unused-vars": "warn", // Warn on unused variables
+		"semi": ["error", "always"], // Enforce semicolons
+		"quotes": ["error", "single"], // Enforce single quotes for strings
+		"@typescript-eslint/no-explicit-any": "off",
+		"@typescript-eslint/no-non-null-assertion": "off",
+
+		// React-specific rules
+		"react/prop-types": "off", // Turn off prop-types check for TypeScript projects
+		"react/react-in-jsx-scope": "off", // Not needed in React 17+ with JSX transform
+		"react/jsx-uses-react": "off", // Not needed with React 17 JSX transform
+
+		// TypeScript-specific rules
+		"@typescript-eslint/no-unused-vars": [
+			"warn",
+			{ "argsIgnorePattern": "^_" }
+		], // Ignore unused vars with _ prefix
+		"@typescript-eslint/explicit-module-boundary-types": "off", // Optional for not requiring return types on functions
+
+		// React Hooks rules
+		"react-hooks/rules-of-hooks": "error", // Ensure hooks are used properly
+		"react-hooks/exhaustive-deps": "off", // Warn when dependency array is incorrect in hooks
+
+		// JSX A11y rules
+		"jsx-a11y/anchor-is-valid": "warn", // Warn about invalid anchor elements
+		"jsx-a11y/no-redundant-roles": "warn" // Warn for redundant roles in JSX
+	},
+	"settings": {
+		"react": {
+			"version": "detect" // Automatically detects the React version
+		}
+	}
+}

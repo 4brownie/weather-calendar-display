@@ -18,10 +18,9 @@ const Weather: React.FC = () => {
 		retry: 2,
 		retryDelay: 1000,
 	});
-	// Use star animation hook
+
 	useStarAnimation(data?.current?.isDay, data);
 
-	// Log errors
 	useEffect(() => {
 		if (isError && error) {
 			console.error('Weather query error:', error);
@@ -58,6 +57,15 @@ const Weather: React.FC = () => {
 	const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
 		data.current.weatherCode
 	);
+
+	const sunriseTime =
+		todayData.sunrise && !isNaN(new Date(todayData.sunrise).getTime())
+			? new Date(todayData.sunrise).getTime()
+			: new Date('2025-08-27T06:00:00Z').getTime(); // Fallback
+	const sunsetTime =
+		todayData.sunset && !isNaN(new Date(todayData.sunset).getTime())
+			? new Date(todayData.sunset).getTime()
+			: new Date('2025-08-27T19:00:00Z').getTime(); // Fallback
 	return (
 		<div
 			id='weather-container'
@@ -70,10 +78,9 @@ const Weather: React.FC = () => {
 			{/* Background Elements */}
 			<div className={styles.forest} />
 			<SunMoon
-				isNight={!isDay}
 				currentTime={new Date(data.current.time)}
-				sunrise={todayData.sunrise ? new Date(todayData.sunrise).getTime() : 0}
-				sunset={todayData.sunset ? new Date(todayData.sunset).getTime() : 0}
+				sunrise={sunriseTime}
+				sunset={sunsetTime}
 			/>
 			{showClouds && (
 				<>
