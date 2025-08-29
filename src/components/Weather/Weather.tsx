@@ -2,12 +2,14 @@
 import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
-import { getCloudInfo, getSkyAndTextColor } from './utils/weatherDisplayUtils';
+import { getCloudInfo } from './utils/weatherDisplayUtils';
 import { useStarAnimation } from './utils/useStarAnimation';
 import './utils/animationStyles.css';
 import styles from './Weather.module.scss';
 import classNames from 'classnames';
-import SunMoon from './SunMoon';
+import SunMoon from './SunMoon/SunMoon';
+import Clouds from './Clouds/Clouds';
+import { getSkyAndTextColor } from './utils/skyColorUtils';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -53,11 +55,6 @@ const Weather: React.FC = () => {
 
 	const todayData = data.today || { high: 0, low: 0, sunrise: '', sunset: '' };
 	const isDay = data.current.isDay;
-	const { skyColor, textColor } = getSkyAndTextColor(data.current.time);
-	const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
-		data.current.weatherCode
-	);
-
 	const sunriseTime =
 		todayData.sunrise && !isNaN(new Date(todayData.sunrise).getTime())
 			? new Date(todayData.sunrise).getTime()
@@ -66,6 +63,16 @@ const Weather: React.FC = () => {
 		todayData.sunset && !isNaN(new Date(todayData.sunset).getTime())
 			? new Date(todayData.sunset).getTime()
 			: new Date('2025-08-27T19:00:00Z').getTime(); // Fallback
+	const { skyColor, textColor } = getSkyAndTextColor(
+		data.current.time,
+		data.current.weatherCode,
+		sunriseTime,
+		sunsetTime
+	);
+	const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
+		data.current.weatherCode
+	);
+
 	return (
 		<div
 			id='weather-container'
@@ -82,34 +89,7 @@ const Weather: React.FC = () => {
 				sunrise={sunriseTime}
 				sunset={sunsetTime}
 			/>
-			{showClouds && (
-				<>
-					<div
-						className={classNames(styles.cloud, styles.cloud1)}
-						style={{ opacity: cloudOpacity }}
-					/>
-					<div
-						className={classNames(styles.cloud, styles.cloud2)}
-						style={{ opacity: cloudOpacity }}
-					/>
-					<div
-						className={classNames(styles.cloud, styles.cloud3)}
-						style={{ opacity: cloudOpacity }}
-					/>
-					<div
-						className={classNames(styles.cloud, styles.cloud4)}
-						style={{ opacity: cloudOpacity }}
-					/>
-					<div
-						className={classNames(styles.cloud, styles.cloud5)}
-						style={{ opacity: cloudOpacity }}
-					/>
-					<div
-						className={classNames(styles.cloud, styles.cloud6)}
-						style={{ opacity: cloudOpacity }}
-					/>
-				</>
-			)}
+			{showClouds && <Clouds opacity={cloudOpacity} />}
 
 			{/* Weather Information */}
 			<div className={styles.currentContainer}>

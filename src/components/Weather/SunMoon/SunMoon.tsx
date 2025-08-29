@@ -1,7 +1,7 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import classNames from 'classnames';
 import styles from './SunMoon.module.scss';
-import { getMoonPhase, LunarPhase } from './utils/moonUtils';
+import { getMoonPhase, LunarPhase } from '../utils/moonUtils';
 const cx = classNames.bind(styles);
 
 // Map LunarPhase to CSS styles for moon phases
@@ -25,18 +25,12 @@ const moonPhaseStyles: Partial<Record<LunarPhase, React.CSSProperties>> = {
 };
 
 interface SunMoonProps {
-	// isNight: boolean;
 	currentTime: Date;
 	sunrise: number;
 	sunset: number;
 }
 
-const SunMoon: React.FC<SunMoonProps> = ({
-	// isNight,
-	currentTime,
-	sunrise,
-	sunset,
-}) => {
+const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 	const [animationDirection, setAnimationDirection] = useState<
 		'rising' | 'setting'
 	>('rising');
@@ -50,11 +44,12 @@ const SunMoon: React.FC<SunMoonProps> = ({
 
 	const midnight = new Date(currentTime);
 	midnight.setHours(0, 0, 0, 0); // Set to midnight of the same day
-	const mSecondsFromMidnight = now - midnight.getTime();
-	const timeSinceSunrise = now - sunrise;
-	const timeSinceSunset = now - sunset;
 	const timeToMidnight = midnight.getTime() - sunset;
 	const timeAfterMidnightToSunrise = sunrise - midnight.getTime();
+
+	const timeSinceSunrise = now - sunrise;
+	const timeSinceSunset = now - sunset;
+
 	const phase = getMoonPhase(currentTime);
 	const moonStyle = moonPhaseStyles[phase] || {};
 
@@ -81,21 +76,6 @@ const SunMoon: React.FC<SunMoonProps> = ({
 			percentNightComplete = 0;
 		}
 	}
-
-	useEffect(() => {
-		console.log('isDay: ', isDay);
-		console.log('now: ', now);
-		console.log('sunrise: ', sunrise);
-		console.log('sunset: ', sunset);
-		console.log('mSecondsFromMidnight: ', mSecondsFromMidnight);
-		console.log('animationDirection: ', animationDirection);
-		console.log('mSecondsFromMidnight: ', mSecondsFromMidnight);
-		console.log('percentDayComplete: ', percentDayComplete);
-		console.log('percentNightComplete: ', percentNightComplete);
-		console.log('timeSinceSunrise: ', timeSinceSunrise / 3600000);
-		console.log('timeSinceSunset: ', timeSinceSunset / 3600000);
-		console.log('xxxxxxxx ', now / sunrise);
-	}, []);
 
 	useLayoutEffect(() => {
 		let progress = 0;
