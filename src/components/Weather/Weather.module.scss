@@ -8,7 +8,6 @@ $cloud-translate-time: 600s;
 	flex-direction: column;
 	height: 100%;
 	width: 100%;
-	padding: 10px;
 	color: var(--text-color, #fff);
 	font-family: Arial, sans-serif;
 	text-align: center;
@@ -92,23 +91,6 @@ $cloud-translate-time: 600s;
 	.weatherIcon {
 		width: 100px;
 		height: 100px;
-	}
-
-	.weather-animation {
-		position: absolute;
-		width: 100px;
-		height: 100px;
-		z-index: 250;
-
-		&.rain {
-			animation: rain-drop 1.2s linear infinite;
-		}
-		&.snow {
-			animation: snow-drop 1.2s linear infinite;
-		}
-		&.fog {
-			animation: fog-fade 2s linear infinite;
-		}
 	}
 
 	.fiveDayContainer {

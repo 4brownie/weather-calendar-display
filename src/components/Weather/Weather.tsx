@@ -10,6 +10,7 @@ import classNames from 'classnames';
 import SunMoon from './SunMoon/SunMoon';
 import Clouds from './Clouds/Clouds';
 import { getSkyAndTextColor } from './utils/skyColorUtils';
+import { Rain } from './Rain/Rain';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -74,8 +75,9 @@ const Weather: React.FC = () => {
 		show: showClouds,
 		opacity: cloudOpacity,
 		count: cloudCount,
-		// } = getCloudInfo(data.current.weatherCode);
-	} = getCloudInfo(53);
+	} = getCloudInfo(data.current.weatherCode);
+	// testing cloud coverage
+	// } = getCloudInfo(53);
 	console.log('weatherCode: ', data.current.weatherCode);
 
 	return (
@@ -95,6 +97,10 @@ const Weather: React.FC = () => {
 				sunset={sunsetTime}
 			/>
 			{showClouds && <Clouds opacity={cloudOpacity} count={cloudCount} />}
+			<Rain weatherCode={data.current.weatherCode} />
+			{/* TODO: get better rain.png file or css rain https://www.youtube.com/watch?v=lurd3Xe_ggw */}
+			{/* testing rain */}
+			{/* <Rain weatherCode={55} /> */}
 
 			{/* Weather Information */}
 			<div className={styles.currentContainer}>

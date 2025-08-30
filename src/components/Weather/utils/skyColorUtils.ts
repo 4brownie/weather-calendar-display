@@ -93,9 +93,9 @@ export const getSkyAndTextColor = (
 		baseColor = weatherMatch?.color || '#65a7de';
 	}
 
-	const skyColor = `linear-gradient(to bottom, ${baseColor}, ${darkenColor(
+	const skyColor = `linear-gradient(to top, ${baseColor}, ${darkenColor(
 		baseColor,
-		0.8
+		0.3
 	)})`;
 	const textColor = calculateLuminance(baseColor) > 0.5 ? '#333' : '#fff';
 
