@@ -1,0 +1,138 @@
+// src/components/Weather/Clouds/Clouds.module.scss
+
+$cloud-base-width: 200px;
+
+.cloud {
+	position: absolute;
+	top: 100px; // default, can be overridden per cloud
+	left: 0;
+	z-index: 90;
+	animation: animateCloud linear infinite;
+	background-size: contain;
+	background-repeat: no-repeat;
+	height: 15vh;
+	max-width: 40vw;
+	overflow: visible;
+	width: $cloud-base-width;
+
+	// Cloud 1-18
+	&.cloud1 {
+		max-width: 500px;
+		animation-duration: 400s;
+		animation-delay: -10s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud2 {
+		max-width: 450px;
+		animation-duration: 500s;
+		animation-delay: -20s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud3 {
+		max-width: 600px;
+		animation-duration: 600s;
+		animation-delay: -30s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud4 {
+		max-width: 300px;
+		animation-duration: 420s;
+		animation-delay: -40s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud5 {
+		max-width: 500px;
+		animation-duration: 550s;
+		animation-delay: -50s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud6 {
+		max-width: 400px;
+		animation-duration: 600s;
+		animation-delay: -60s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud7 {
+		max-width: 450px;
+		animation-duration: 500s;
+		animation-delay: -70s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud8 {
+		max-width: 550px;
+		animation-duration: 640s;
+		animation-delay: -120s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud9 {
+		max-width: 300px;
+		animation-duration: 420s;
+		animation-delay: -90s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud10 {
+		max-width: 700px;
+		animation-duration: 800s;
+		animation-delay: -200s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud11 {
+		max-width: 400px;
+		animation-duration: 550s;
+		animation-delay: -160s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud12 {
+		max-width: 600px;
+		animation-duration: 720s;
+		animation-delay: -250s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud13 {
+		max-width: 350px;
+		animation-duration: 480s;
+		animation-delay: -60s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud14 {
+		max-width: 500px;
+		animation-duration: 680s;
+		animation-delay: -180s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud15 {
+		max-width: 320px;
+		animation-duration: 460s;
+		animation-delay: -140s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud16 {
+		max-width: 750px;
+		animation-duration: 900s;
+		animation-delay: -300s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud17 {
+		max-width: 420px;
+		animation-duration: 600s;
+		animation-delay: -220s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud18 {
+		max-width: 580px;
+		animation-duration: 780s;
+		animation-delay: -350s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+}
+
+@keyframes animateCloud {
+	0% {
+		left: -10%;
+		transform: scale(1);
+	}
+	100% {
+		left: 110%;
+		transform: scale(1.5);
+	}
+}

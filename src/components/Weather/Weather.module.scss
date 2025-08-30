@@ -1,6 +1,6 @@
 // Define SCSS variables
 $cloud-base-width: 200px;
-$cloud-translate-time: 240s;
+$cloud-translate-time: 600s;
 
 .weatherContainer {
 	position: relative;
@@ -55,68 +55,6 @@ $cloud-translate-time: 240s;
 		100% {
 			opacity: 0;
 			transform: translateY(-100px);
-		}
-	}
-
-	.cloud {
-		position: absolute;
-		top: 100px;
-		left: 0;
-		z-index: 90;
-		animation: animateCloud linear infinite;
-		background-size: contain; // Preserves aspect ratio and fits within the div
-		background-repeat: no-repeat; // Prevents tiling
-		height: 15vh;
-		max-width: 40vw;
-		overflow: visible;
-		width: $cloud-base-width;
-
-		&.cloud1 {
-			max-width: 600px;
-			animation-duration: $cloud-translate-time;
-			animation-delay: -10s;
-			background-image: url('../../assets/images/cloud1.png');
-		}
-		&.cloud2 {
-			max-width: 500px;
-			animation-duration: $cloud-translate-time;
-			animation-delay: -20s;
-			background-image: url('../../assets/images/cloud2.png');
-		}
-		&.cloud3 {
-			max-width: 600px;
-			animation-duration: $cloud-translate-time;
-			animation-delay: -30s;
-			background-image: url('../../assets/images/cloud3.png');
-		}
-		&.cloud4 {
-			max-width: 300px;
-			animation-duration: $cloud-translate-time;
-			animation-delay: -40s;
-			background-image: url('../../assets/images/cloud1.png');
-		}
-		&.cloud5 {
-			max-width: 500px;
-			animation-duration: $cloud-translate-time;
-			animation-delay: -50s;
-			background-image: url('../../assets/images/cloud2.png');
-		}
-		&.cloud6 {
-			max-width: 400px;
-			animation-duration: $cloud-translate-time;
-			animation-delay: -60s;
-			background-image: url('../../assets/images/cloud3.png');
-		}
-	}
-
-	@keyframes animateCloud {
-		0% {
-			left: -10%;
-			transform: scale(1);
-		}
-		100% {
-			left: 110%;
-			transform: scale(1.5);
 		}
 	}
 

@@ -69,9 +69,14 @@ const Weather: React.FC = () => {
 		sunriseTime,
 		sunsetTime
 	);
-	const { show: showClouds, opacity: cloudOpacity } = getCloudInfo(
-		data.current.weatherCode
-	);
+
+	const {
+		show: showClouds,
+		opacity: cloudOpacity,
+		count: cloudCount,
+		// } = getCloudInfo(data.current.weatherCode);
+	} = getCloudInfo(53);
+	console.log('weatherCode: ', data.current.weatherCode);
 
 	return (
 		<div
@@ -89,7 +94,7 @@ const Weather: React.FC = () => {
 				sunrise={sunriseTime}
 				sunset={sunsetTime}
 			/>
-			{showClouds && <Clouds opacity={cloudOpacity} />}
+			{showClouds && <Clouds opacity={cloudOpacity} count={cloudCount} />}
 
 			{/* Weather Information */}
 			<div className={styles.currentContainer}>

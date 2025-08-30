@@ -82,37 +82,3 @@ export const getWeatherIcon = (
 	};
 	return iconMap[code] || SunnyIcon; // Default to SunnyIcon
 };
-
-export const getWeatherAnimation = (code: number): string => {
-	const animationMap: { [key: number]: string } = {
-		51: 'rain',
-		53: 'rain',
-		55: 'rain',
-		56: 'rain',
-		57: 'rain',
-		61: 'rain',
-		63: 'rain',
-		65: 'rain',
-		66: 'rain',
-		67: 'rain',
-		80: 'rain',
-		81: 'rain',
-		82: 'rain',
-		45: 'fog',
-		48: 'fog',
-		71: 'snow',
-		73: 'snow',
-		75: 'snow',
-		77: 'snow',
-		85: 'snow',
-		86: 'snow',
-		0: '',
-		1: '',
-		2: '',
-		3: '',
-		95: '',
-		96: '',
-		99: '',
-	};
-	return animationMap[code] || '';
-};
