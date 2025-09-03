@@ -21,12 +21,10 @@
 	}
 }
 .rising {
-	top: 300px;
 	animation: sunMoonRising linear infinite;
 	animation-duration: var(--duration);
 }
 .setting {
-	top: 10px;
 	animation: sunMoonSetting linear infinite;
 	animation-duration: var(--duration);
 }
