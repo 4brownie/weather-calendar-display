@@ -12,6 +12,7 @@ import Clouds from './Clouds/Clouds';
 import { getSkyAndTextColor } from './utils/skyColorUtils';
 import Rain from './Rain/Rain';
 import Snow from './Snow/Snow';
+import FormattedDate from './Time/Time';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -80,7 +81,7 @@ const Weather: React.FC = () => {
 	// testing cloud coverage
 	// } = getCloudInfo(53);
 	// console.log('cloud count: ', cloudCount);
-
+	console.log('hourly temp', data.hourly.time, data.hourly.temperature2m);
 	return (
 		<div
 			id='weather-container'
@@ -106,39 +107,46 @@ const Weather: React.FC = () => {
 			{/* <Snow weatherCode={75} /> */}
 
 			{/* Weather Information */}
-			<div className={styles.currentContainer}>
-				<div className={styles.mainWeatherContainer}>
-					<span className={styles.weatherHeader}></span>
-					<span className={styles.currentTemp}>
-						{data.current.temperature2m.toFixed(0)}°F
-					</span>
-					<div className={styles.tempSummary}>
-						<span>{`${todayData.high.toFixed(0)}°F / ${todayData.low.toFixed(
-							0
-						)}°F`}</span>
-						<span>
-							Feels Like: {data.current.apparentTemperature.toFixed(0)}°F
-						</span>
-						{/* <h1>{data.current.weatherCode}</h1> */}
-					</div>
+			<div className={styles.infoContainer}>
+				<div className={styles.timeContainer}>
+					{<FormattedDate isoString={data.current.time} />}
 				</div>
-
-				<div className={styles.fiveDayContainer}>
-					{data.forecast.map((day, index) => (
-						<div key={index} className={styles.dayForecast}>
-							<span className={styles.dayDate}>
-								{new Date(day.date).toLocaleDateString('en-US', {
-									weekday: 'short',
-									month: 'numeric',
-									day: 'numeric',
-								})}
+				<div className={styles.currentContainer}>
+					<div className={styles.mainWeatherContainer}>
+						<span className={styles.weatherHeader}></span>
+						<span className={styles.currentTemp}>
+							{data.current.temperature2m.toFixed(0)}°F
+						</span>
+						<div className={styles.tempSummary}>
+							<span>{`${todayData.high.toFixed(0)}°F / ${todayData.low.toFixed(
+								0
+							)}°F`}</span>
+							<span>
+								Feels Like: {data.current.apparentTemperature.toFixed(0)}°F
 							</span>
-							<span className={styles.dayHigh}>
-								High: {day.high.toFixed(0)}°F
-							</span>
-							<span className={styles.dayLow}>Low: {day.low.toFixed(0)}°F</span>
+							{/* <h1>{data.current.weatherCode}</h1> */}
 						</div>
-					))}
+					</div>
+
+					<div className={styles.fiveDayContainer}>
+						{data.forecast.map((day, index) => (
+							<div key={index} className={styles.dayForecast}>
+								<span className={styles.dayDate}>
+									{new Date(day.date).toLocaleDateString('en-US', {
+										weekday: 'short',
+										month: 'numeric',
+										day: 'numeric',
+									})}
+								</span>
+								<span className={styles.dayHigh}>
+									High: {day.high.toFixed(0)}°F
+								</span>
+								<span className={styles.dayLow}>
+									Low: {day.low.toFixed(0)}°F
+								</span>
+							</div>
+						))}
+					</div>
 				</div>
 			</div>
 		</div>

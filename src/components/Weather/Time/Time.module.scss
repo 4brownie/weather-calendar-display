@@ -1,0 +1,10 @@
+.timeContainer {
+	display: flex;
+	flex-direction: column;
+	margin-top: 10px;
+
+	.time {
+		font-size: 3rem;
+		padding-bottom: 10px;
+	}
+}

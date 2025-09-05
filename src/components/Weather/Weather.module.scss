@@ -57,75 +57,83 @@ $cloud-translate-time: 600s;
 		}
 	}
 
-	.currentContainer {
+	.infoContainer {
 		display: flex;
-		flex: 1;
-		padding-bottom: 10px;
-		padding-right: 20px;
 		justify-content: space-between;
-		position: relative;
-		z-index: 300;
-		gap: 100px;
+		align-items: flex-start;
 
-		.mainWeatherContainer {
+		.timeContainer {
 			display: flex;
-			flex-direction: column;
-			width: 300px;
+			padding-left: 20px;
+		}
 
-			.currentTemp {
-				font-size: 3rem;
-				font-weight: bold;
+		.currentContainer {
+			display: flex;
+			align-self: flex-end;
+			padding-bottom: 10px;
+			padding-right: 20px;
+			margin-top: 20px;
+			position: relative;
+			z-index: 300;
+			gap: 40px;
+
+			.mainWeatherContainer {
+				display: flex;
+				position: relative;
+				flex-direction: column;
+
+				.currentTemp {
+					font-size: 2rem;
+					font-weight: bold;
+				}
+
+				.weatherHeader {
+					font-size: 30px;
+				}
+
+				.tempSummary {
+					display: flex;
+					flex-direction: column;
+				}
 			}
+		}
 
-			.weatherHeader {
-				font-size: 30px;
-			}
+		.weatherIcon {
+			width: 100px;
+			height: 100px;
+		}
 
-			.tempSummary {
+		.fiveDayContainer {
+			display: flex;
+			width: 500px;
+			overflow-y: auto;
+			position: relative;
+			z-index: 300;
+
+			.dayForecast {
 				display: flex;
 				flex-direction: column;
+				align-items: center;
+				width: 80%;
 			}
-		}
-	}
 
-	.weatherIcon {
-		width: 100px;
-		height: 100px;
-	}
+			.dayDate {
+				font-size: 1.2rem;
+				font-weight: bold;
+				margin-bottom: 0.2rem;
+			}
 
-	.fiveDayContainer {
-		display: flex;
-		align-items: center;
-		width: 800px;
-		max-height: 40%;
-		overflow-y: auto;
-		position: relative;
-		z-index: 300;
+			.dayHigh {
+				font-size: 0.9rem;
+				color: #ffd700;
+				margin-bottom: 0.2rem;
+			}
 
-		.dayForecast {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			width: 90%;
-			padding: 0.5rem 0;
-		}
-
-		.dayDate {
-			font-size: 1.3rem;
-			font-weight: bold;
-			margin-bottom: 0.2rem;
-		}
-
-		.dayHigh {
-			font-size: 1.2rem;
-			color: #ffd700;
-			margin-bottom: 0.2rem;
-		}
-
-		.dayLow {
-			font-size: 1.2rem;
-			color: #fff;
-			margin-bottom: 0.2rem;
+			.dayLow {
+				font-size: 0.9rem;
+				color: #fff;
+				margin-bottom: 0.2rem;
+			}
 		}
 	}
 }

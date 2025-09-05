@@ -2,7 +2,7 @@ $nightsky-color: rgb(7, 0, 88);
 
 .sunMoon {
 	position: absolute;
-	left: 20%;
+	left: 25%;
 	width: 100px;
 	height: 100px;
 	border-radius: 50%;
@@ -32,19 +32,19 @@ $nightsky-color: rgb(7, 0, 88);
 }
 @keyframes sunMoonRising {
 	0% {
-		transform: translateY(300px); // Start at initial top 300px
+		transform: translateY(50vh); // Start at initial top 300px
 	}
 	100% {
-		transform: translateY(10px); // Move to top: 10px
+		transform: translateY(5vh); // Move to top: 10px
 	}
 }
 
 @keyframes sunMoonSetting {
 	0% {
-		transform: translateY(10px); // Start at top: 10px
+		transform: translateY(5vh); // Start at top: 10px
 	}
 	100% {
-		transform: translateY(300px); // Move to bottom: 300px
+		transform: translateY(50vh); // Move to bottom: 300px
 	}
 }
 
