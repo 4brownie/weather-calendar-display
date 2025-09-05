@@ -9,18 +9,24 @@ function interpolateColor(
 	color2: string,
 	factor: number
 ): string {
-	const c1 = parseInt(color1.slice(1), 16);
-	const c2 = parseInt(color2.slice(1), 16);
+	const contrast1 = parseInt(color1.slice(1), 16);
+	const contrast2 = parseInt(color2.slice(1), 16);
 
-	const r = Math.round(
-		((c2 >> 16) & 0xff) * factor + ((c1 >> 16) & 0xff) * (1 - factor)
+	const red = Math.round(
+		((contrast2 >> 16) & 0xff) * factor +
+			((contrast1 >> 16) & 0xff) * (1 - factor)
 	);
-	const g = Math.round(
-		((c2 >> 8) & 0xff) * factor + ((c1 >> 8) & 0xff) * (1 - factor)
+	const green = Math.round(
+		((contrast2 >> 8) & 0xff) * factor +
+			((contrast1 >> 8) & 0xff) * (1 - factor)
 	);
-	const b = Math.round((c2 & 0xff) * factor + (c1 & 0xff) * (1 - factor));
+	const blue = Math.round(
+		(contrast2 & 0xff) * factor + (contrast1 & 0xff) * (1 - factor)
+	);
 
-	return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+	return `#${((1 << 24) + (red << 16) + (green << 8) + blue)
+		.toString(16)
+		.slice(1)}`;
 }
 
 /**
@@ -36,7 +42,16 @@ export const getSkyAndTextColor = (
 	sunrise: number,
 	sunset: number
 ) => {
-	if (!timeString) return { skyColor: '#27214e', textColor: '#fff' };
+	const nightSky = '#070058';
+	const preSunsetColor = '#65a7de'; // daytime color
+	const peakSunsetColor = '#ff6b3e'; // sunset peak
+	let baseHexColor = '#65a7de'; // default daytime color
+	const preSunriseColor = '#27214e'; // dark pre-dawn
+	const peakSunriseColor = '#ffef7a'; // bright sunrise peak
+	const textHexColor = '#fff';
+	let transitionFactor = 0;
+
+	if (!timeString) return { skyColor: '#27214e', textColor: textHexColor };
 
 	const currentTime = new Date(timeString).getTime();
 	const thirtyMinutes = 30 * 60 * 1000;
@@ -46,14 +61,10 @@ export const getSkyAndTextColor = (
 		currentTime < sunrise - thirtyMinutes ||
 		currentTime > sunset + thirtyMinutes;
 	if (isNight) {
-		const nightSky = '#070058';
-		return { skyColor: nightSky, textColor: '#fff' };
+		return { skyColor: nightSky, textColor: textHexColor };
 	}
 
 	// Determine if in sunrise or sunset transition window
-	let baseColor = '#87ceeb'; // default daytime color
-	let transitionFactor = 0;
-
 	if (
 		currentTime >= sunrise - thirtyMinutes &&
 		currentTime <= sunrise + thirtyMinutes
@@ -61,9 +72,8 @@ export const getSkyAndTextColor = (
 		// Sunrise window
 		transitionFactor =
 			(currentTime - (sunrise - thirtyMinutes)) / (thirtyMinutes * 2);
-		const preSunriseColor = '#27214e'; // dark pre-dawn
-		const peakSunriseColor = '#ffef7a'; // bright sunrise peak
-		baseColor = interpolateColor(
+
+		baseHexColor = interpolateColor(
 			preSunriseColor,
 			peakSunriseColor,
 			transitionFactor
@@ -75,9 +85,8 @@ export const getSkyAndTextColor = (
 		// Sunset window
 		transitionFactor =
 			(currentTime - (sunset - thirtyMinutes)) / (thirtyMinutes * 2);
-		const preSunsetColor = '#65a7de'; // daytime color
-		const peakSunsetColor = '#ff6b3e'; // sunset peak
-		baseColor = interpolateColor(
+
+		baseHexColor = interpolateColor(
 			preSunsetColor,
 			peakSunsetColor,
 			transitionFactor
@@ -90,14 +99,16 @@ export const getSkyAndTextColor = (
 		const weatherMatch = WEATHER_COLOR_MAP.find(({ codes }) =>
 			codes.includes(weatherCode)
 		);
-		baseColor = weatherMatch?.color || '#65a7de';
+		baseHexColor = weatherMatch?.color || baseHexColor;
 	}
 
-	const skyColor = `linear-gradient(to top, ${baseColor}, ${darkenColor(
-		baseColor,
+	const skyColor = `linear-gradient(to top, ${baseHexColor}, ${darkenColor(
+		baseHexColor,
 		0.3
 	)})`;
-	const textColor = calculateLuminance(baseColor) > 0.5 ? '#333' : '#fff';
+
+	const textColor =
+		calculateLuminance(baseHexColor) > 0.5 ? '#333' : textHexColor;
 
 	return { skyColor, textColor };
 };

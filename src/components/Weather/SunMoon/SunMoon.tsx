@@ -32,7 +32,6 @@ const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 	const timeSinceSunset = now - sunset;
 
 	const phase = getMoonPhase(currentTime);
-	console.log('moon phase: ', phase.toLowerCase().replace(/\s+/g, ''));
 
 	let percentDayComplete = 0;
 	let percentNightComplete = 0;

@@ -80,8 +80,7 @@ const Weather: React.FC = () => {
 	} = getCloudInfo(data.current.weatherCode);
 	// testing cloud coverage
 	// } = getCloudInfo(53);
-	// console.log('cloud count: ', cloudCount);
-	console.log('hourly temp', data.hourly.time, data.hourly.temperature2m);
+	console.log('weather code: ', data.current.weatherCode);
 	return (
 		<div
 			id='weather-container'
@@ -124,7 +123,6 @@ const Weather: React.FC = () => {
 							<span>
 								Feels Like: {data.current.apparentTemperature.toFixed(0)}°F
 							</span>
-							{/* <h1>{data.current.weatherCode}</h1> */}
 						</div>
 					</div>
 
