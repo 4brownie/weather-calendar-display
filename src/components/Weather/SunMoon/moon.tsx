@@ -2,15 +2,15 @@ import classNames from 'classnames';
 import styles from './SunMoon.module.scss';
 
 interface MoonProps {
-	phase:
-		| 'new'
-		| 'crescent'
-		| 'first-quarter'
-		| 'gibbous'
-		| 'full'
-		| 'last-quarter'
-		| 'waning-gibbous'
-		| 'waning-crescent';
+	phase: string;
+	// | 'new'
+	// | 'crescent'
+	// | 'firstquarter'
+	// | 'gibbous'
+	// | 'full'
+	// | 'lastquarter'
+	// | 'waninggibbous'
+	// | 'waningcrescent';
 }
 
 export const Moon: React.FC<MoonProps> = ({ phase }) => {

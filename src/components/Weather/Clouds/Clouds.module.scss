@@ -1,6 +1,10 @@
 // src/components/Weather/Clouds/Clouds.module.scss
 
 $cloud-base-width: 200px;
+$cloud-speed1: 90s;
+$cloud-speed2: 100s;
+$cloud-speed3: 120s;
+$cloud-speed4: 130s;
 
 .cloud {
 	position: absolute;
@@ -18,110 +22,218 @@ $cloud-base-width: 200px;
 	// Cloud 1-18
 	&.cloud1 {
 		max-width: 500px;
-		animation-duration: 400s;
+		animation-duration: $cloud-speed4;
 		animation-delay: -10s;
 		background-image: url('../../../assets/images/cloud1.png');
 	}
 	&.cloud2 {
-		max-width: 450px;
-		animation-duration: 500s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
 		animation-delay: -20s;
 		background-image: url('../../../assets/images/cloud2.png');
 	}
 	&.cloud3 {
-		max-width: 600px;
-		animation-duration: 600s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
 		animation-delay: -30s;
 		background-image: url('../../../assets/images/cloud3.png');
 	}
 	&.cloud4 {
-		max-width: 300px;
-		animation-duration: 420s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
 		animation-delay: -40s;
 		background-image: url('../../../assets/images/cloud1.png');
 	}
 	&.cloud5 {
 		max-width: 500px;
-		animation-duration: 550s;
+		animation-duration: $cloud-speed4;
 		animation-delay: -50s;
 		background-image: url('../../../assets/images/cloud2.png');
 	}
 	&.cloud6 {
-		max-width: 400px;
-		animation-duration: 600s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
 		animation-delay: -60s;
 		background-image: url('../../../assets/images/cloud3.png');
 	}
 	&.cloud7 {
-		max-width: 450px;
-		animation-duration: 500s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
 		animation-delay: -70s;
 		background-image: url('../../../assets/images/cloud1.png');
 	}
 	&.cloud8 {
-		max-width: 550px;
-		animation-duration: 640s;
-		animation-delay: -120s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
+		animation-delay: -80s;
 		background-image: url('../../../assets/images/cloud2.png');
 	}
 	&.cloud9 {
-		max-width: 300px;
-		animation-duration: 420s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
 		animation-delay: -90s;
 		background-image: url('../../../assets/images/cloud3.png');
 	}
 	&.cloud10 {
-		max-width: 700px;
-		animation-duration: 800s;
-		animation-delay: -200s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
+		animation-delay: -15s;
 		background-image: url('../../../assets/images/cloud1.png');
 	}
 	&.cloud11 {
-		max-width: 400px;
-		animation-duration: 550s;
-		animation-delay: -160s;
+		max-width: 500px;
+		animation-duration: $cloud-speed4;
+		animation-delay: -25s;
 		background-image: url('../../../assets/images/cloud2.png');
 	}
 	&.cloud12 {
-		max-width: 600px;
-		animation-duration: 720s;
-		animation-delay: -250s;
+		max-width: 500px;
+		animation-duration: $cloud-speed3;
+		animation-delay: -35s;
 		background-image: url('../../../assets/images/cloud3.png');
 	}
 	&.cloud13 {
-		max-width: 350px;
-		animation-duration: 480s;
-		animation-delay: -60s;
+		max-width: 500px;
+		animation-duration: $cloud-speed3;
+		animation-delay: -45s;
 		background-image: url('../../../assets/images/cloud1.png');
 	}
 	&.cloud14 {
 		max-width: 500px;
-		animation-duration: 680s;
-		animation-delay: -180s;
+		animation-duration: $cloud-speed3;
+		animation-delay: -55s;
 		background-image: url('../../../assets/images/cloud2.png');
 	}
 	&.cloud15 {
-		max-width: 320px;
-		animation-duration: 460s;
-		animation-delay: -140s;
+		max-width: 500px;
+		animation-duration: $cloud-speed3;
+		animation-delay: -65s;
 		background-image: url('../../../assets/images/cloud3.png');
 	}
 	&.cloud16 {
-		max-width: 750px;
-		animation-duration: 900s;
-		animation-delay: -300s;
+		max-width: 500px;
+		animation-duration: $cloud-speed3;
+		animation-delay: -75s;
 		background-image: url('../../../assets/images/cloud1.png');
 	}
 	&.cloud17 {
-		max-width: 420px;
-		animation-duration: 600s;
-		animation-delay: -220s;
+		max-width: 500px;
+		animation-duration: $cloud-speed3;
+		animation-delay: -85s;
 		background-image: url('../../../assets/images/cloud2.png');
 	}
 	&.cloud18 {
-		max-width: 580px;
-		animation-duration: 780s;
-		animation-delay: -350s;
+		max-width: 500px;
+		animation-duration: $cloud-speed3;
+		animation-delay: -95s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud19 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -3s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud20 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -7s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud21 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -13s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud22 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -17s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud23 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -23s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud24 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -27s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud25 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -33s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud26 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -38s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud27 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -42s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud28 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -47s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud29 {
+		max-width: 500px;
+		animation-duration: $cloud-speed2;
+		animation-delay: -53s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud30 {
+		max-width: 500px;
+		animation-duration: $cloud-speed1;
+		animation-delay: -63s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud31 {
+		max-width: 500px;
+		animation-duration: $cloud-speed1;
+		animation-delay: -67s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud32 {
+		max-width: 500px;
+		animation-duration: $cloud-speed1;
+		animation-delay: -73s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud33 {
+		max-width: 500px;
+		animation-duration: $cloud-speed1;
+		animation-delay: -77s;
+		background-image: url('../../../assets/images/cloud3.png');
+	}
+	&.cloud34 {
+		max-width: 500px;
+		animation-duration: $cloud-speed1;
+		animation-delay: -83s;
+		background-image: url('../../../assets/images/cloud1.png');
+	}
+	&.cloud35 {
+		max-width: 500px;
+		animation-duration: $cloud-speed1;
+		animation-delay: -87s;
+		background-image: url('../../../assets/images/cloud2.png');
+	}
+	&.cloud36 {
+		max-width: 500px;
+		animation-duration: $cloud-speed1;
+		animation-delay: -93s;
 		background-image: url('../../../assets/images/cloud3.png');
 	}
 }

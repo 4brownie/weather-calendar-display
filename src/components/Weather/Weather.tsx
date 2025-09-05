@@ -79,7 +79,7 @@ const Weather: React.FC = () => {
 	} = getCloudInfo(data.current.weatherCode);
 	// testing cloud coverage
 	// } = getCloudInfo(53);
-	console.log('weatherCode: ', data.current.weatherCode);
+	// console.log('cloud count: ', cloudCount);
 
 	return (
 		<div
@@ -99,10 +99,11 @@ const Weather: React.FC = () => {
 			/>
 			{showClouds && <Clouds opacity={cloudOpacity} count={cloudCount} />}
 			<Rain weatherCode={data.current.weatherCode} />
-			{/* <Snow weatherCode={data.current.weatherCode} /> */}
+			<Snow weatherCode={data.current.weatherCode} />
+
 			{/* testing rain */}
 			{/* <Rain weatherCode={99} /> */}
-			<Snow weatherCode={75} />
+			{/* <Snow weatherCode={75} /> */}
 
 			{/* Weather Information */}
 			<div className={styles.currentContainer}>
@@ -118,6 +119,7 @@ const Weather: React.FC = () => {
 						<span>
 							Feels Like: {data.current.apparentTemperature.toFixed(0)}°F
 						</span>
+						{/* <h1>{data.current.weatherCode}</h1> */}
 					</div>
 				</div>
 

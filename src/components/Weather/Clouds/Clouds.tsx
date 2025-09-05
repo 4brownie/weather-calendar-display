@@ -16,9 +16,12 @@ const Clouds: React.FC<CloudsProps> = ({ opacity, count }) => {
 			{clouds.map((_, i) => (
 				<div
 					key={i}
-					className={classNames(styles.cloud, styles[`cloud${(i % 18) + 1}`])}
+					className={classNames(
+						styles.cloud,
+						styles[`cloud${(i % count) + 1}`]
+					)}
 					style={{ opacity }}
-				/>
+				></div>
 			))}
 		</>
 	);

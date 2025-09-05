@@ -18,9 +18,9 @@ export const getCloudInfo = (weatherCode: number) => {
 	// Map density → number of clouds and opacity
 	const densityMap: Record<CloudDensity, { count: number; opacity: number }> = {
 		none: { count: 0, opacity: 0 },
-		few: { count: 6, opacity: 0.6 },
+		few: { count: 8, opacity: 0.6 },
 		moderate: { count: 12, opacity: 0.75 },
-		heavy: { count: 18, opacity: 0.9 },
+		heavy: { count: 36, opacity: 0.9 },
 	};
 
 	const { count, opacity } = densityMap[density];

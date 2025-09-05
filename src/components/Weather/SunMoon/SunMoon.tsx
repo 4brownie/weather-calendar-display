@@ -32,6 +32,7 @@ const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 	const timeSinceSunset = now - sunset;
 
 	const phase = getMoonPhase(currentTime);
+	console.log('moon phase: ', phase.toLowerCase().replace(/\s+/g, ''));
 
 	let percentDayComplete = 0;
 	let percentNightComplete = 0;
@@ -94,7 +95,7 @@ const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 			{isDay ? (
 				<div className={styles.sunDivStyle} />
 			) : (
-				<Moon phase={phase.toLowerCase().replace('_', '-') as any} />
+				<Moon phase={phase.toLowerCase().replace(/\s+/g, '')} />
 			)}
 		</div>
 	);
