@@ -1,20 +1,86 @@
 .calendarContainer {
-	height: 100%;
-	width: 100%;
-	background-image: linear-gradient(30deg, #182c51, #09101e);
 	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	color: #333;
-	font-family: Arial, sans-serif;
+	width: 100%;
+	height: 100%;
+	padding: 16px;
+	background-image: linear-gradient(30deg, #182c51, #09101e);
+	color: white;
+}
 
-	h1 {
-		font-size: 2.5rem;
-		margin: 0;
+/* Vertical divider */
+.divider {
+	width: 2px;
+	background-color: white;
+	opacity: 0.3;
+	border-radius: 1px;
+}
+/* Calendar 70% */
+.calendarBox {
+	flex: 7;
+	grid-template-columns: repeat(7, 1fr); // 7 days/week
+	gap: 1px;
+
+	.weekDays {
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		margin-bottom: 4px;
 	}
 
-	p {
-		font-size: 1.5rem;
+	.weekDay {
+		text-align: center;
+		font-size: 2rem;
+		padding-bottom: 10px;
+	}
+
+	.daysGrid {
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		gap: 1px;
+	}
+
+	.emptyCell {
+		min-height: 50px;
+	}
+
+	.dayCell {
+		display: flex;
+		flex-direction: column;
+		min-height: 180px;
+		padding: 2px;
+	}
+
+	.today .dayNumber {
+		border-bottom: 4px solid green;
+		width: 100%;
+		justify-content: center;
+		align-items: center;
+		color: white;
+		text-align: center;
+	}
+
+	.dayNumber {
+		font-size: 3rem;
+		align-self: center;
+	}
+}
+
+.eventsBox {
+	display: flex;
+	flex-direction: column;
+	flex: 2;
+	gap: 2px;
+	overflow: hidden;
+	padding-left: 10px;
+
+	.eventItem {
+		font-size: 0.75rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.moreEvents {
+		font-size: 0.7rem;
+		color: #ccc;
 	}
 }

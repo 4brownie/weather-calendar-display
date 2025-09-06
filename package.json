@@ -26,6 +26,7 @@
 		"@types/react-dom": "^19.1.7",
 		"axios": "^1.11.0",
 		"classnames": "^2.5.1",
+		"date-fns": "^4.1.0",
 		"dotenv": "^17.2.1",
 		"lunarphase-js": "^2.0.3",
 		"openmeteo": "^1.2.0",
@@ -56,6 +57,7 @@
 	},
 	"devDependencies": {
 		"@types/classnames": "^2.3.0",
+		"@types/date-fns": "^2.5.3",
 		"resolve-url-loader": "^5.0.0",
 		"sass": "1.62.1",
 		"sass-loader": "^13.3.3"

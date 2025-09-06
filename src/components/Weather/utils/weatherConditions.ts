@@ -13,8 +13,7 @@ export const WEATHER_COLOR_MAP: {
 	color: string;
 }[] = [
 	{ codes: [0, 1, 2], color: '#65a7de' }, // Clear
-	// { codes: [3], color: '#828dab' }, // Overcast
-	{ codes: [3], color: '#5a96c7' }, // Overcast
+	{ codes: [3], color: '#828dab' }, // Overcast
 	{ codes: [45, 48], color: '#9caebf' }, // Cloudy
 	{ codes: [51, 53, 55, 61, 63, 65, 80, 81, 82], color: '#4a90e2' }, // Rain
 	{ codes: [71, 73, 75, 77, 85, 86], color: '#bccccc' }, // Snow
