@@ -1,8 +1,8 @@
 // src/components/Weather/Weather.tsx
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
-import { getCloudInfo } from './utils/cloudUtils';
+import { getCloudInfo } from './Clouds/cloudUtils';
 import { useStarAnimation } from './utils/useStarAnimation';
 import './utils/animationStyles.css';
 import styles from './Weather.module.scss';
@@ -13,6 +13,7 @@ import Clouds from './Clouds/Clouds';
 import Rain from './Rain/Rain';
 import Snow from './Snow/Snow';
 import FormattedDate from './Time/Time';
+import forestImg from '../../assets/images/forest.png';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -25,6 +26,35 @@ const Weather: React.FC = () => {
 	});
 
 	useStarAnimation(data?.current?.isDay, data);
+
+	const forestRef = useRef<HTMLDivElement>(null);
+	const [forestHeight, setForestHeight] = useState(0);
+
+	useEffect(() => {
+		if (forestRef.current) {
+			setForestHeight(forestRef.current.offsetHeight);
+		}
+	}, []);
+
+	// Function to update forest height
+	const updateForestHeight = () => {
+		if (forestRef.current) {
+			setForestHeight(forestRef.current.offsetHeight);
+		}
+	};
+
+	useEffect(() => {
+		// Initial measurement
+		updateForestHeight();
+
+		// Update on resize
+		window.addEventListener('resize', updateForestHeight);
+
+		// Cleanup listener
+		return () => {
+			window.removeEventListener('resize', updateForestHeight);
+		};
+	}, []);
 
 	useEffect(() => {
 		if (isError && error) {
@@ -91,13 +121,24 @@ const Weather: React.FC = () => {
 			style={{ background: skyColor, color: textColor }}
 		>
 			{/* Background Elements */}
-			<div className={styles.forest} />
+			{/* Sky layer (clouds) */}
+			<div className={styles.forest} ref={forestRef}>
+				<img src={forestImg} alt='forest' />
+			</div>
+			<div className={styles.skyLayer}>
+				{showClouds && (
+					<Clouds
+						opacity={cloudOpacity}
+						count={cloudCount}
+						forestHeight={forestHeight}
+					/>
+				)}
+			</div>
 			<SunMoon
 				currentTime={new Date(data.current.time)}
 				sunrise={sunriseTime}
 				sunset={sunsetTime}
 			/>
-			{showClouds && <Clouds opacity={cloudOpacity} count={cloudCount} />}
 			<Rain weatherCode={data.current.weatherCode} />
 			<Snow weatherCode={data.current.weatherCode} />
 

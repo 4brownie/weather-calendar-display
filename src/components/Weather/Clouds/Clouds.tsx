@@ -6,9 +6,10 @@ import styles from './Clouds.module.scss';
 interface CloudsProps {
 	opacity: number;
 	count: number;
+	forestHeight: number;
 }
 
-const Clouds: React.FC<CloudsProps> = ({ opacity, count }) => {
+const Clouds: React.FC<CloudsProps> = ({ opacity, count, forestHeight }) => {
 	const clouds = Array.from({ length: count });
 
 	return (
@@ -20,7 +21,7 @@ const Clouds: React.FC<CloudsProps> = ({ opacity, count }) => {
 						styles.cloud,
 						styles[`cloud${(i % count) + 1}`]
 					)}
-					style={{ opacity }}
+					style={{ opacity, bottom: forestHeight }}
 				></div>
 			))}
 		</>

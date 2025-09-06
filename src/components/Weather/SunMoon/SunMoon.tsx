@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useState } from 'react';
 import classNames from 'classnames';
 import styles from './SunMoon.module.scss';
-import { getMoonPhase } from '../utils/moonUtils';
+import { getMoonPhase } from './moonUtils';
 import { Moon } from './moon';
 const cx = classNames.bind(styles);
 

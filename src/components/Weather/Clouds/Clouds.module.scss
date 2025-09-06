@@ -1,6 +1,7 @@
 // src/components/Weather/Clouds/Clouds.module.scss
 
 $cloud-base-width: 200px;
+$cloud-scale: 3;
 $cloud-speed1: 90s;
 $cloud-speed2: 100s;
 $cloud-speed3: 120s;
@@ -8,15 +9,15 @@ $cloud-speed4: 130s;
 
 .cloud {
 	position: absolute;
-	top: 15vh;
+	top: 80%;
 	left: 0;
 	z-index: 90;
 	animation: animateCloud linear infinite;
 	background-size: contain;
 	background-repeat: no-repeat;
-	height: 15vh;
 	max-width: 40vw;
 	overflow: visible;
+	scale: $cloud-scale;
 	width: $cloud-base-width;
 
 	// Cloud 1-18
@@ -24,6 +25,7 @@ $cloud-speed4: 130s;
 		max-width: 500px;
 		animation-duration: $cloud-speed4;
 		animation-delay: -10s;
+
 		background-image: url('../../../assets/images/cloud1.png');
 	}
 	&.cloud2 {
@@ -241,10 +243,8 @@ $cloud-speed4: 130s;
 @keyframes animateCloud {
 	0% {
 		left: -10%;
-		transform: scale(1);
 	}
 	100% {
 		left: 110%;
-		transform: scale(1.5);
 	}
 }
