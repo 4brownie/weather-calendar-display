@@ -112,7 +112,7 @@ const Weather: React.FC = () => {
 		count: cloudCount,
 	} = getCloudInfo(weatherCode);
 
-	console.log('weather code: ', weatherCode);
+	// console.log('weather code: ', weatherCode);
 	return (
 		<div
 			id='weather-container'
