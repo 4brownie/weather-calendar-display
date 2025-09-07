@@ -1,0 +1,17 @@
+.icon {
+	width: 48px;
+	height: 48px;
+}
+
+.icon-sunny {
+	.sunny-short-ray path,
+	.sunny-long-ray path {
+		animation: spin 6s linear infinite;
+	}
+}
+
+.icon-cloudy {
+	.main-cloud {
+		fill: #00a0b0;
+	}
+}

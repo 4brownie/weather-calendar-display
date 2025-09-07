@@ -193,8 +193,8 @@ function calculateForecast(
 		weatherCode: number;
 	}[] = [];
 	const today = new Date().toISOString().split('T')[0];
-	const fiveDaysLater = new Date();
-	fiveDaysLater.setDate(fiveDaysLater.getDate() + 5);
+	const sevenDaysLater = new Date();
+	sevenDaysLater.setDate(sevenDaysLater.getDate() + 7);
 
 	const tempMap = new Map<
 		string,
@@ -202,7 +202,7 @@ function calculateForecast(
 	>();
 	times.forEach((time, index) => {
 		const date = time.split('T')[0];
-		if (date > today && date <= fiveDaysLater.toISOString().split('T')[0]) {
+		if (date > today && date <= sevenDaysLater.toISOString().split('T')[0]) {
 			const temp = temperatures[index];
 			const code = weatherCodes[index] || 0;
 			if (!tempMap.has(date)) {
@@ -225,7 +225,7 @@ function calculateForecast(
 		});
 	});
 
-	return forecast.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
+	return forecast.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 7);
 }
 
 // Helper function to calculate today's high, low, sunrise, and sunset

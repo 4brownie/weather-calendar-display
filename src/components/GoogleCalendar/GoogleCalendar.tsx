@@ -6,9 +6,9 @@ type Event = { title: string };
 type CalendarEvents = Record<string, Event[]>;
 
 const mockEvents: CalendarEvents = {
-	'2025-09-05': [{ title: 'Team Mtg' }, { title: 'Lunch w/ Alex' }],
-	'2025-09-06': [{ title: 'Project Review' }],
-	'2025-09-07': [{ title: 'Doctor Appt' }],
+	// '2025-09-05': [{ title: 'Team Mtg' }, { title: 'Lunch w/ Alex' }],
+	// '2025-09-06': [{ title: 'Project Review' }],
+	// '2025-09-07': [{ title: 'Doctor Appt' }],
 };
 
 const GoogleCalendar: React.FC = () => {

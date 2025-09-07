@@ -45,40 +45,18 @@ export const getWeatherDescription = (code: number): string => {
 	return weatherCodes[code] || 'Unknown';
 };
 
+const rainCodes = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82];
+const snowCodes = [71, 73, 75, 77, 85, 86];
+const stormCodes = [95, 96, 99];
+
 export const getWeatherIcon = (
 	code: number
 ): React.FC<SVGProps<SVGSVGElement>> => {
-	const iconMap: { [key: number]: React.FC<SVGProps<SVGSVGElement>> } = {
-		0: SunnyIcon,
-		1: PartlyCloudyIcon,
-		2: PartlyCloudyIcon,
-		3: CloudyIcon,
-		45: CloudyIcon,
-		48: CloudyIcon,
-		51: RainyIcon,
-		53: RainyIcon,
-		55: RainyIcon,
-		56: RainyIcon,
-		57: RainyIcon,
-		61: RainyIcon,
-		63: RainyIcon,
-		65: RainyIcon,
-		66: RainyIcon,
-		67: RainyIcon,
-		80: RainyIcon,
-		81: RainyIcon,
-		82: RainyIcon,
-		71: SnowyIcon,
-		73: SnowyIcon,
-		75: SnowyIcon,
-		77: SnowyIcon,
-		85: SnowyIcon,
-		86: SnowyIcon,
-		95: WindyIcon,
-		96: WindyIcon,
-		99: WindyIcon,
-		// Optional: Use SunshowerIcon for rain with sun (e.g., code 80)
-		// 80: SunshowerIcon,
-	};
-	return iconMap[code] || SunnyIcon; // Default to SunnyIcon
+	if (rainCodes.includes(code)) return RainyIcon;
+	if (snowCodes.includes(code)) return SnowyIcon;
+	if (stormCodes.includes(code)) return WindyIcon;
+	if ([1, 2].includes(code)) return PartlyCloudyIcon;
+	if ([3, 45, 48].includes(code)) return CloudyIcon;
+	if (code === 0) return SunnyIcon;
+	return SunnyIcon;
 };

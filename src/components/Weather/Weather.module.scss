@@ -64,82 +64,9 @@ $cloud-translate-time: 600s;
 
 	.infoContainer {
 		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-
-		.timeContainer {
-			display: flex;
-			padding-left: 20px;
-		}
-
-		.currentContainer {
-			display: flex;
-			align-self: flex-end;
-			padding-bottom: 10px;
-			padding-right: 20px;
-			margin-top: 20px;
-			position: relative;
-			z-index: 300;
-			gap: 40px;
-
-			.mainWeatherContainer {
-				display: flex;
-				position: relative;
-				flex-direction: column;
-
-				.currentTemp {
-					font-size: 2rem;
-					font-weight: bold;
-				}
-
-				.weatherHeader {
-					font-size: 30px;
-				}
-
-				.tempSummary {
-					display: flex;
-					flex-direction: column;
-				}
-			}
-		}
-
-		.weatherIcon {
-			width: 100px;
-			height: 100px;
-		}
-
-		.fiveDayContainer {
-			display: flex;
-			width: 500px;
-			overflow-y: auto;
-			position: relative;
-			z-index: 300;
-
-			.dayForecast {
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				width: 80%;
-			}
-
-			.dayDate {
-				font-size: 1.2rem;
-				font-weight: bold;
-				margin-bottom: 0.2rem;
-			}
-
-			.dayHigh {
-				font-size: 0.9rem;
-				color: #ffd700;
-				margin-bottom: 0.2rem;
-			}
-
-			.dayLow {
-				font-size: 0.9rem;
-				color: #fff;
-				margin-bottom: 0.2rem;
-			}
-		}
+		gap: 20%;
+		// justify-content: space-between;
+		// align-items: flex-start;
 	}
 
 	.skyLayer {

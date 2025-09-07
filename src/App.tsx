@@ -1,4 +1,3 @@
-// src/App.tsx
 import React from 'react';
 import Weather from './components/Weather/Weather';
 import GoogleCalendar from './components/GoogleCalendar/GoogleCalendar';

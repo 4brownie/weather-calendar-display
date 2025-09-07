@@ -1,6 +1,6 @@
-// src/components/Weather/utils/weatherUtils.ts
 import React from 'react';
 import { SVGProps } from 'react';
+import './weatherIcons.module.scss';
 
 export const SunnyIcon = (props: SVGProps<SVGSVGElement>) => (
 	<svg className='icon icon-sunny' viewBox='0 0 220 220' {...props}>

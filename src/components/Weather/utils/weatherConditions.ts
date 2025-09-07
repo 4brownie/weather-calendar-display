@@ -15,9 +15,9 @@ export const WEATHER_COLOR_MAP: {
 	{ codes: [0, 1, 2], color: '#65a7de' }, // Clear
 	{ codes: [3], color: '#828dab' }, // Overcast
 	{ codes: [45, 48], color: '#9caebf' }, // Cloudy
-	{ codes: [51, 53, 55, 61, 63, 65, 80, 81, 82], color: '#4a90e2' }, // Rain
-	{ codes: [71, 73, 75, 77, 85, 86], color: '#bccccc' }, // Snow
-	{ codes: [65, 95, 96, 99], color: '#4a4a4a' }, // Storm
+	{ codes: [51, 53, 55, 56, 57, 61, 63, 65, 80, 81], color: '#8196ab' }, // Rain
+	{ codes: [66, 67, 71, 73, 75, 77, 85, 86], color: '#bccccc' }, // Snow
+	{ codes: [65, 82, 95, 96, 99], color: '#4a4a4a' }, // Storm
 ];
 
 export const weatherCodes: { [key: number]: string } = {

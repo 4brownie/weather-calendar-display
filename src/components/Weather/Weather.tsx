@@ -1,4 +1,3 @@
-// src/components/Weather/Weather.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchWeather } from '../../services/weatherService';
@@ -14,6 +13,7 @@ import Rain from './Rain/Rain';
 import Snow from './Snow/Snow';
 import FormattedDate from './Time/Time';
 import forestImg from '../../assets/images/forest.png';
+import CurrentWeather from './CurrentWeather/CurrentWeather';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -24,6 +24,7 @@ const Weather: React.FC = () => {
 		retry: 2,
 		retryDelay: 1000,
 	});
+	const [weatherCode, setWeatherCode] = useState(0);
 
 	useStarAnimation(data?.current?.isDay, data);
 
@@ -42,6 +43,13 @@ const Weather: React.FC = () => {
 			setForestHeight(forestRef.current.offsetHeight);
 		}
 	};
+	// Weather test
+	const code = 75;
+
+	useEffect(() => {
+		setWeatherCode(data?.current.weatherCode ? data?.current.weatherCode : 0);
+		// setWeatherCode(code);
+	}, [data?.current, code]);
 
 	useEffect(() => {
 		// Initial measurement
@@ -55,12 +63,6 @@ const Weather: React.FC = () => {
 			window.removeEventListener('resize', updateForestHeight);
 		};
 	}, []);
-
-	useEffect(() => {
-		if (isError && error) {
-			console.error('Weather query error:', error);
-		}
-	}, [isError, error]);
 
 	if (isLoading) {
 		return (
@@ -88,6 +90,7 @@ const Weather: React.FC = () => {
 
 	const todayData = data.today || { high: 0, low: 0, sunrise: '', sunset: '' };
 	const isDay = data.current.isDay;
+
 	const sunriseTime =
 		todayData.sunrise && !isNaN(new Date(todayData.sunrise).getTime())
 			? new Date(todayData.sunrise).getTime()
@@ -98,7 +101,7 @@ const Weather: React.FC = () => {
 			: new Date('2025-08-27T19:00:00Z').getTime(); // Fallback
 	const { skyColor, textColor } = getSkyAndTextColor(
 		data.current.time,
-		data.current.weatherCode,
+		weatherCode,
 		sunriseTime,
 		sunsetTime
 	);
@@ -107,10 +110,9 @@ const Weather: React.FC = () => {
 		show: showClouds,
 		opacity: cloudOpacity,
 		count: cloudCount,
-	} = getCloudInfo(data.current.weatherCode);
-	// testing cloud coverage
-	// } = getCloudInfo(53);
-	console.log('weather code: ', data.current.weatherCode);
+	} = getCloudInfo(weatherCode);
+
+	console.log('weather code: ', weatherCode);
 	return (
 		<div
 			id='weather-container'
@@ -120,11 +122,14 @@ const Weather: React.FC = () => {
 			})}
 			style={{ background: skyColor, color: textColor }}
 		>
-			{/* Background Elements */}
+			{/* Sun / Moon */}
+
+			<SunMoon
+				currentTime={new Date(data.current.time)}
+				sunrise={sunriseTime}
+				sunset={sunsetTime}
+			/>
 			{/* Sky layer (clouds) */}
-			<div className={styles.forest} ref={forestRef}>
-				<img src={forestImg} alt='forest' />
-			</div>
 			<div className={styles.skyLayer}>
 				{showClouds && (
 					<Clouds
@@ -134,59 +139,29 @@ const Weather: React.FC = () => {
 					/>
 				)}
 			</div>
-			<SunMoon
-				currentTime={new Date(data.current.time)}
-				sunrise={sunriseTime}
-				sunset={sunsetTime}
-			/>
-			<Rain weatherCode={data.current.weatherCode} />
-			<Snow weatherCode={data.current.weatherCode} />
+			<Rain weatherCode={weatherCode} />
+			<Snow weatherCode={weatherCode} />
 
-			{/* testing rain */}
-			{/* <Rain weatherCode={99} /> */}
-			{/* <Snow weatherCode={75} /> */}
-
-			{/* Weather Information */}
 			<div className={styles.infoContainer}>
-				<div className={styles.timeContainer}>
-					{<FormattedDate isoString={data.current.time} />}
-				</div>
-				<div className={styles.currentContainer}>
-					<div className={styles.mainWeatherContainer}>
-						<span className={styles.weatherHeader}></span>
-						<span className={styles.currentTemp}>
-							{data.current.temperature2m.toFixed(0)}°F
-						</span>
-						<div className={styles.tempSummary}>
-							<span>{`${todayData.high.toFixed(0)}°F / ${todayData.low.toFixed(
-								0
-							)}°F`}</span>
-							<span>
-								Feels Like: {data.current.apparentTemperature.toFixed(0)}°F
-							</span>
-						</div>
-					</div>
-
-					<div className={styles.fiveDayContainer}>
-						{data.forecast.map((day, index) => (
-							<div key={index} className={styles.dayForecast}>
-								<span className={styles.dayDate}>
-									{new Date(day.date).toLocaleDateString('en-US', {
-										weekday: 'short',
-										month: 'numeric',
-										day: 'numeric',
-									})}
-								</span>
-								<span className={styles.dayHigh}>
-									High: {day.high.toFixed(0)}°F
-								</span>
-								<span className={styles.dayLow}>
-									Low: {day.low.toFixed(0)}°F
-								</span>
-							</div>
-						))}
-					</div>
-				</div>
+				{/* Time Information */}
+				{<FormattedDate isoString={data.current.time} />}
+				{/* Weather Information */}
+				<CurrentWeather
+					currentTemp={data.current.temperature2m}
+					feelsLike={data.current.apparentTemperature}
+					high={data.today?.high ?? 0}
+					low={data.today?.low ?? 0}
+					forecast={data.forecast}
+					hourly={data.hourly.time.map((t, i) => ({
+						time: t,
+						temp: data.hourly.temperature2m[i],
+						weatherCode: data.hourly.weatherCode[i],
+					}))}
+				/>
+			</div>
+			{/* Forest Information */}
+			<div className={styles.forest} ref={forestRef}>
+				<img src={forestImg} alt='forest' />
 			</div>
 		</div>
 	);

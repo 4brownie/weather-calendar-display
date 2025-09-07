@@ -6,7 +6,19 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import App from './App';
 import './index.scss';
 
-const queryClient = new QueryClient();
+// Create a QueryClient instance with default options
+const queryClient = new QueryClient({
+	defaultOptions: {
+		queries: {
+			// Set default refresh interval (e.g., 30 seconds = 30000 milliseconds)
+			refetchInterval: 900000,
+			// Number of retry attempts for failed queries (e.g., 3 retries)
+			retry: 3,
+			// Optional: Delay between retries (e.g., 1000ms = 1 second)
+			retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 30000), // Exponential backoff
+		},
+	},
+});
 
 const theme = createTheme({
 	components: {
