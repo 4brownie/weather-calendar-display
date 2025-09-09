@@ -3,7 +3,9 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"start": "react-scripts start",
+		"start": "concurrently \"npm run start:server\" \"npm run start:client\"",
+		"start:server": "cd server && npm run start",
+		"start:client": "react-scripts start",
 		"build": "react-scripts build",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject"
@@ -58,6 +60,7 @@
 	"devDependencies": {
 		"@types/classnames": "^2.3.0",
 		"@types/date-fns": "^2.5.3",
+		"concurrently": "^9.2.1",
 		"resolve-url-loader": "^5.0.0",
 		"sass": "1.62.1",
 		"sass-loader": "^13.3.3"
