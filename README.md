@@ -1,6 +1,7 @@
 # Weather Station and Calendar Application
 
-[!CAUTION] **This application is still a work in progress**
+:warning:
+**This application is still a work in progress** :warning:
 
 Welcome to the **Weather Station and Calendar**, an open-source React TypeScript application designed to provide real-time weather updates and calendar functionality.
 
@@ -93,7 +94,14 @@ We welcome contributions to make this project even better! To contribute:
 4. Push to your fork (git push origin feature/your-feature).
 5. Open a pull request with a clear description of your changes.
 
-Please read our CONTRIBUTING.md for detailed guidelines and code of conduct.
+Please read our [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed guidelines and code of conduct.
+
+## Pull Request Process
+
+- Direct pushes to the `main` branch are disabled. All changes must be submitted via pull requests.
+- Create a new branch for your changes (e.g., `feature/your-feature` or `fix/bug`).
+- Submit a PR to the `main` branch with a clear description of your changes.
+- PRs require at least one approval and passing status checks (if configured) before merging.
 
 ### License
 
