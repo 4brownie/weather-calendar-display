@@ -11,7 +11,11 @@ interface SunMoonProps {
 	sunset: number;
 }
 
-const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
+export const SunMoon: React.FC<SunMoonProps> = ({
+	currentTime,
+	sunrise,
+	sunset,
+}) => {
 	const [animationDirection, setAnimationDirection] = useState<
 		'rising' | 'setting'
 	>('rising');
@@ -99,5 +103,3 @@ const SunMoon: React.FC<SunMoonProps> = ({ currentTime, sunrise, sunset }) => {
 		</div>
 	);
 };
-
-export default SunMoon;

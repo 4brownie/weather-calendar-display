@@ -11,7 +11,7 @@ interface RainProps {
 	weatherCode: number;
 }
 
-const Rain: React.FC<RainProps> = ({ weatherCode }) => {
+export const Rain: React.FC<RainProps> = ({ weatherCode }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	let canvasContext: CanvasRenderingContext2D | null = null;
 	let canvasWidth: number;
@@ -140,5 +140,3 @@ const Rain: React.FC<RainProps> = ({ weatherCode }) => {
 		</div>
 	);
 };
-
-export default Rain;

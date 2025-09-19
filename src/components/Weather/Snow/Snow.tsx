@@ -11,7 +11,7 @@ interface SnowProps {
 	weatherCode: number;
 }
 
-const Snow: React.FC<SnowProps> = ({ weatherCode }) => {
+export const Snow: React.FC<SnowProps> = ({ weatherCode }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	let canvasContext: CanvasRenderingContext2D | null = null;
 	let canvasWidth: number;
@@ -146,5 +146,3 @@ const Snow: React.FC<SnowProps> = ({ weatherCode }) => {
 		</div>
 	);
 };
-
-export default Snow;

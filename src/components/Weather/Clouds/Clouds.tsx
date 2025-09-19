@@ -9,7 +9,11 @@ interface CloudsProps {
 	forestHeight: number;
 }
 
-const Clouds: React.FC<CloudsProps> = ({ opacity, count, forestHeight }) => {
+export const Clouds: React.FC<CloudsProps> = ({
+	opacity,
+	count,
+	forestHeight,
+}) => {
 	const clouds = Array.from({ length: count });
 
 	return (
@@ -27,5 +31,3 @@ const Clouds: React.FC<CloudsProps> = ({ opacity, count, forestHeight }) => {
 		</>
 	);
 };
-
-export default Clouds;
