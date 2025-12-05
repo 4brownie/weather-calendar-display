@@ -1,20 +1,4 @@
-// src/App.module.scss
 .appContainer {
 	display: flex;
-	flex-direction: column;
-	height: 100vh; /* Full viewport height */
-	width: 100vw; /* Full viewport width */
-	overflow: hidden;
-}
-
-.weatherSection {
-	height: 45%;
-}
-
-.sportsSection {
-	height: 10%;
-}
-
-.calendarSection {
-	height: 45%;
+	font-family: Arial, sans-serif;
 }

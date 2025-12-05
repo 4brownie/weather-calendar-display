@@ -1,19 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import styles from './Weather.module.scss';
+import classNames from 'classnames';
+import FormattedDate from './Time/Time';
 import { fetchWeather } from '../../services/weatherService';
 import { getCloudInfo } from './Clouds/cloudUtils';
 import { useStarAnimation } from './utils/useStarAnimation';
-// import './utils/animationStyles.css';
-import styles from './Weather.module.scss';
 import { getSkyAndTextColor } from './utils/skyColorUtils';
-import classNames from 'classnames';
+
+import { HourlyWeather } from './HourlyWeather/HourlyWeather';
+import { CurrentTemp } from './CurrentTemp/CurrentTemp';
+import { WeeklyWeather } from './WeeklyTemp/WeeklyTemp';
+
 import { SunMoon } from './SunMoon/SunMoon';
 import { Clouds } from './Clouds/Clouds';
 import { Rain } from './Rain/Rain';
 import { Snow } from './Snow/Snow';
-import FormattedDate from './Time/Time';
 import forestImg from '../../assets/images/forest.png';
-import CurrentWeather from './CurrentWeather/CurrentWeather';
 
 const Weather: React.FC = () => {
 	const { data, isLoading, isError, error, isFetching } = useQuery({
@@ -112,7 +115,6 @@ const Weather: React.FC = () => {
 		count: cloudCount,
 	} = getCloudInfo(weatherCode);
 
-	// console.log('weather code: ', weatherCode);
 	return (
 		<div
 			id='weather-container'
@@ -123,12 +125,12 @@ const Weather: React.FC = () => {
 			style={{ background: skyColor, color: textColor }}
 		>
 			{/* Sun / Moon */}
-
 			<SunMoon
 				currentTime={new Date(data.current.time)}
 				sunrise={sunriseTime}
 				sunset={sunsetTime}
 			/>
+
 			{/* Sky layer (clouds) */}
 			<div className={styles.skyLayer}>
 				{showClouds && (
@@ -139,26 +141,39 @@ const Weather: React.FC = () => {
 					/>
 				)}
 			</div>
+
 			<Rain weatherCode={weatherCode} />
 			<Snow weatherCode={weatherCode} />
 
 			<div className={styles.infoContainer}>
-				{/* Time Information */}
-				{<FormattedDate isoString={data.current.time} />}
-				{/* Weather Information */}
-				<CurrentWeather
-					currentTemp={data.current.temperature2m}
-					feelsLike={data.current.apparentTemperature}
-					high={data.today?.high ?? 0}
-					low={data.today?.low ?? 0}
-					forecast={data.forecast}
-					hourly={data.hourly.time.map((t, i) => ({
-						time: t,
-						temp: data.hourly.temperature2m[i],
-						weatherCode: data.hourly.weatherCode[i],
+				<div className={styles.topRow}>
+					{/* Time and Current Temp Information */}
+					<div>
+						<FormattedDate isoString={data.current.time} />
+					</div>
+					<div>
+						<CurrentTemp
+							currentTemp={data.current.temperature2m}
+							feelsLike={data.current.apparentTemperature}
+							high={data.today?.high ?? 0}
+							low={data.today?.low ?? 0}
+						/>
+					</div>
+				</div>
+
+				{/* Hourly Weather Information */}
+				<HourlyWeather
+					hourly={data.hourly.time.map((time, index) => ({
+						time: time,
+						temp: data.hourly.temperature2m[index],
+						weatherCode: data.hourly.weatherCode[index],
 					}))}
 				/>
+
+				{/* Weekly Weather Information */}
+				<WeeklyWeather forecast={data.forecast} />
 			</div>
+
 			{/* Forest Information */}
 			<div className={styles.forest} ref={forestRef}>
 				<img src={forestImg} alt='forest' />

@@ -54,7 +54,7 @@ export const Rain: React.FC<RainProps> = ({ weatherCode }) => {
 
 	const createRainDrop = (): RainDrop => {
 		let positionX = getRandomNumber(0, canvasWidth);
-		let positionY = getRandomNumber(0, canvasHeight); // Start anywhere vertically
+		let positionY = getRandomNumber(0, canvasHeight);
 		const color = 'hsl(0, 0%, 100%)';
 		const size = dropSize;
 

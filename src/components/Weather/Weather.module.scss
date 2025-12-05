@@ -6,11 +6,9 @@ $cloud-translate-time: 600s;
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	height: 100%;
+	height: 100vh;
 	width: 100%;
 	color: var(--text-color, #fff);
-	font-family: Arial, sans-serif;
-	text-align: center;
 	overflow: hidden;
 	background: linear-gradient(to bottom, #27214e, #1b1736);
 	transition: background-color 0.5s ease;
@@ -64,9 +62,12 @@ $cloud-translate-time: 600s;
 
 	.infoContainer {
 		display: flex;
-		gap: 20%;
-		// justify-content: space-between;
-		// align-items: flex-start;
+		flex-direction: column;
+
+		.topRow {
+			display: flex;
+			justify-content: space-between;
+		}
 	}
 
 	.skyLayer {

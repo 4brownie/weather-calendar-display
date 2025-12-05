@@ -1,0 +1,36 @@
+.hourlyContainer {
+	display: flex;
+	padding-bottom: 10px;
+	margin-top: 20px;
+	z-index: 300;
+	flex: 1;
+	justify-content: space-between;
+}
+
+.hourlyContainer {
+	display: flex;
+	flex-direction: row;
+	gap: 16px;
+	overflow-x: auto;
+
+	.hourlyItem {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		min-width: 50px;
+	}
+
+	.hourTime {
+		font-size: 0.8rem;
+		margin-bottom: 4px;
+	}
+
+	.hourTemp {
+		font-size: 0.9rem;
+	}
+
+	.weatherIcon {
+		width: 40px;
+		height: 40px;
+	}
+}

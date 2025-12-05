@@ -53,7 +53,7 @@ export const Snow: React.FC<SnowProps> = ({ weatherCode }) => {
 
 	const createSnowflake = (): Snowflake => {
 		let positionX = getRandomNumber(0, canvasWidth);
-		let positionY = getRandomNumber(-canvasHeight, 0); // start above canvas
+		let positionY = getRandomNumber(-canvasHeight, 0);
 		const color = 'hsl(0, 0%, 100%)';
 		const size = snowflakeSize;
 

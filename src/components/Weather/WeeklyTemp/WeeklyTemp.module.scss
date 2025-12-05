@@ -1,0 +1,31 @@
+.weeklyWeatherContainer {
+	display: flex;
+	padding: 20px;
+	justify-content: space-between;
+	z-index: 300;
+
+	.dayForecast {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		.dayDate {
+			font-size: 1rem;
+		}
+
+		.weatherIconSmall {
+			width: 30px;
+			height: 30px;
+		}
+
+		.dayHigh {
+			font-size: 0.9rem;
+			color: #ffd700;
+		}
+
+		.dayLow {
+			font-size: 0.9rem;
+			color: #fff;
+		}
+	}
+}

@@ -1,4 +1,3 @@
-// src/components/Weather/Clouds/Clouds.tsx
 import React from 'react';
 import classNames from 'classnames';
 import styles from './Clouds.module.scss';
